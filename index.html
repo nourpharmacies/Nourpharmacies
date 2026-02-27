@@ -3,47 +3,196 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#0b2a5b" />
   <meta name="description" content="Nour Pharmacies | صيدليات نور — خدمة 24 ساعة، طلبات واتساب ودليفري سريع." />
   <title>صيدليات نور | Nour Pharmacies</title>
 
   <style>
+    /* =========================================================
+      Nour Pharmacies — Premium Link Landing (Single File)
+      Features:
+      - GitHub Pages-ready
+      - Egyptian Blue + Golden Yellow palette only
+      - Dark/Light toggle (persisted)
+      - AR/EN toggle (persisted)
+      - Copy: Page Link / Phone Number / WhatsApp Link
+      - Share button (Web Share API + fallback)
+      Notes:
+      - Put logo at: assets/logo.png
+    ========================================================== */
+
     :root{
-      --bg1:#070b14; --bg2:#0b1220;
-      --card:rgba(255,255,255,.06);
-      --stroke:rgba(255,255,255,.14);
-      --txt:rgba(255,255,255,.92);
-      --muted:rgba(255,255,255,.68);
-      --accent:#2dd4bf;
-      --accent2:#60a5fa;
-      --shadow: 0 22px 60px rgba(0,0,0,.55);
-      --radius:22px;
+      --blue:#0b2a5b;         /* Egyptian Blue */
+      --blue2:#113a7a;        /* Blue accent */
+      --blue3:#071a3a;        /* Deep blue */
+      --gold:#d4a417;         /* Golden Yellow */
+
+      --radius: 22px;
+      --shadow: 0 22px 60px rgba(0,0,0,.35);
+
+      /* Default theme = Dark */
+      --bg1: #061226;
+      --bg2: #081b3a;
+
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.14);
+
+      --txt: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+
+      --chip: rgba(255,255,255,.07);
+      --chip-stroke: rgba(255,255,255,.14);
+
+      --cta-bg: linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.86));
+      --cta-txt: rgba(6,10,18,.92);
+
+      --cta2-bg: rgba(255,255,255,.07);
+      --cta2-stroke: rgba(255,255,255,.14);
+
+      --float-bg: linear-gradient(135deg, rgba(212,164,23,.95), rgba(17,58,122,.92));
+      --float-txt: #061016;
+
+      --focus: 0 0 0 2px rgba(212,164,23,.22), 0 0 0 6px rgba(11,42,91,.18);
     }
+
+    /* Light theme overrides */
+    body.light{
+      --bg1: #f6f8ff;
+      --bg2: #eef3ff;
+
+      --card: rgba(11,42,91,.06);
+      --stroke: rgba(11,42,91,.14);
+
+      --txt: rgba(8,18,35,.90);
+      --muted: rgba(8,18,35,.66);
+
+      --chip: rgba(255,255,255,.70);
+      --chip-stroke: rgba(11,42,91,.14);
+
+      --cta-bg: linear-gradient(135deg, rgba(11,42,91,.95), rgba(17,58,122,.92));
+      --cta-txt: rgba(255,255,255,.96);
+
+      --cta2-bg: rgba(255,255,255,.72);
+      --cta2-stroke: rgba(11,42,91,.16);
+
+      --float-bg: linear-gradient(135deg, rgba(11,42,91,.94), rgba(212,164,23,.94));
+      --float-txt: rgba(255,255,255,.96);
+
+      --shadow: 0 18px 50px rgba(11,42,91,.18);
+    }
+
     *{box-sizing:border-box}
     html,body{height:100%}
+
     body{
       margin:0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
       color:var(--txt);
       background:
-        radial-gradient(900px 600px at 80% 10%, rgba(45,212,191,.20), transparent 60%),
-        radial-gradient(900px 600px at 10% 25%, rgba(96,165,250,.18), transparent 55%),
-        radial-gradient(900px 600px at 50% 95%, rgba(96,165,250,.10), transparent 55%),
+        radial-gradient(900px 600px at 85% 10%, rgba(212,164,23,.14), transparent 60%),
+        radial-gradient(900px 600px at 10% 25%, rgba(11,42,91,.22), transparent 55%),
+        radial-gradient(900px 600px at 50% 95%, rgba(17,58,122,.16), transparent 55%),
         linear-gradient(180deg, var(--bg1), var(--bg2));
       overflow-x:hidden;
     }
-    .wrap{max-width:980px; margin:0 auto; padding:26px 16px 110px}
-    .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;}
+
+    .wrap{max-width:980px; margin:0 auto; padding:26px 16px 128px}
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+
     .chip{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:10px 12px; border-radius:999px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.12);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:var(--chip);
+      border:1px solid var(--chip-stroke);
       backdrop-filter: blur(10px);
     }
-    .chip small{color:var(--muted); font-weight:700}
-    .chip b{font-weight:900}
-    .dot{width:8px; height:8px; border-radius:50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(45,212,191,.12);}
+    .chip small{color:var(--muted); font-weight:900}
+    .chip b{font-weight:1000; letter-spacing:.2px}
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(212,164,23,.16);
+    }
+
+    .toggles{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .btnToggle{
+      cursor:pointer;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      padding:9px 11px;
+      border-radius:14px;
+      font-weight:1000;
+      font-size:12.8px;
+      transition:.18s;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    body.light .btnToggle{ background: rgba(255,255,255,.72); }
+
+    .btnToggle:hover{transform:translateY(-1px)}
+    .btnToggle:focus{outline:none; box-shadow: var(--focus)}
+    .btnToggle.active{
+      border-color: rgba(212,164,23,.60);
+      box-shadow: 0 0 0 2px rgba(212,164,23,.16) inset;
+    }
+    .btnToggle .icon{
+      width:18px; height:18px;
+      display:grid; place-items:center;
+      border-radius:8px;
+      background: rgba(212,164,23,.18);
+      border:1px solid rgba(212,164,23,.24);
+      font-size:12px;
+    }
+
+    .toast{
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.35);
+      color: rgba(255,255,255,.95);
+      font-weight: 1000;
+      font-size: 12.5px;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .22s;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 24px);
+      text-align:center;
+      line-height:1.35;
+    }
+    body.light .toast{
+      background: rgba(255,255,255,.82);
+      color: rgba(8,18,35,.92);
+    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(2px);}
 
     .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px; align-items:stretch;}
     @media (max-width: 860px){ .hero{grid-template-columns:1fr} }
@@ -60,19 +209,20 @@
       content:"";
       position:absolute; inset:-1px;
       background:
-        radial-gradient(400px 220px at 30% 0%, rgba(45,212,191,.22), transparent 60%),
-        radial-gradient(520px 280px at 100% 45%, rgba(96,165,250,.18), transparent 60%);
+        radial-gradient(420px 240px at 28% 0%, rgba(212,164,23,.18), transparent 62%),
+        radial-gradient(560px 320px at 100% 45%, rgba(11,42,91,.22), transparent 60%);
       opacity:.95; pointer-events:none;
       mask: linear-gradient(#000, transparent 80%);
     }
 
     .profile{padding:20px 18px 18px; position:relative;}
     .brandRow{display:flex; align-items:center; justify-content:space-between; gap:12px;}
-    .logoBox{display:flex; align-items:center; gap:12px; min-width: 0;}
+    .logoBox{display:flex; align-items:center; gap:12px; min-width:0;}
+
     .logo{
-      width:58px; height:58px; border-radius:18px;
-      background: linear-gradient(135deg, rgba(45,212,191,.18), rgba(96,165,250,.14));
-      border:1px solid rgba(255,255,255,.18);
+      width:60px; height:60px; border-radius:18px;
+      background: linear-gradient(135deg, rgba(212,164,23,.18), rgba(11,42,91,.18));
+      border:1px solid rgba(212,164,23,.26);
       overflow:hidden;
       flex:0 0 auto;
       display:grid; place-items:center;
@@ -82,63 +232,77 @@
       object-fit:contain;
       background: rgba(255,255,255,.02);
       display:block;
+      padding: 6px;
     }
+    body.light .logo img{background: rgba(255,255,255,.60);}
 
     .titles{min-width:0}
-    .titles h1{margin:0; font-size:22px; line-height:1.2; font-weight:950; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-    .titles p{margin:6px 0 0; color:var(--muted); font-size:13.5px; line-height:1.55;}
-
-    .langToggle{display:flex; gap:8px; align-items:center; flex:0 0 auto;}
-    .btnSmall{
-      cursor:pointer;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color:var(--txt);
-      padding:8px 10px;
-      border-radius:12px;
-      font-weight:900;
-      font-size:12.5px;
-      transition:.2s;
-      user-select:none;
+    .titles h1{
+      margin:0;
+      font-size:22px;
+      line-height:1.2;
+      font-weight:1100;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      letter-spacing:.2px;
     }
-    .btnSmall:hover{transform:translateY(-1px); background:rgba(255,255,255,.09)}
-    .btnSmall.active{border-color: rgba(45,212,191,.55); box-shadow: 0 0 0 2px rgba(45,212,191,.12) inset}
+    .titles p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13.6px;
+      line-height:1.6;
+    }
 
     .badges{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;}
     .badge{
       display:inline-flex; align-items:center; gap:8px;
       padding:9px 10px;
       border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-      color:rgba(255,255,255,.82);
-      font-weight:800;
+      border:1px solid rgba(212,164,23,.18);
+      background: rgba(212,164,23,.08);
+      color:var(--txt);
+      font-weight:1000;
       font-size:12.5px;
     }
+    body.light .badge{
+      background: rgba(212,164,23,.10);
+      border-color: rgba(11,42,91,.12);
+    }
 
-    .ctaGrid{padding:0 18px 18px; display:grid; grid-template-columns: 1fr 1fr; gap:10px; position:relative;}
+    .ctaGrid{
+      padding:0 18px 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      position:relative;
+    }
     @media (max-width: 520px){ .ctaGrid{grid-template-columns:1fr} }
 
     a.cta{
       text-decoration:none;
-      color:rgba(6,10,18,.92);
-      background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.86));
+      color:var(--cta-txt);
+      background: var(--cta-bg);
       border:1px solid rgba(255,255,255,.35);
       border-radius:16px;
       padding:14px 14px;
       display:flex; align-items:center; justify-content:space-between; gap:12px;
-      font-weight:950;
+      font-weight:1100;
       transition:.18s;
     }
+    body.light a.cta{border-color: rgba(255,255,255,.08)}
     a.cta:hover{transform:translateY(-1px); filter:saturate(1.05)}
+    a.cta:focus{outline:none; box-shadow: var(--focus)}
     a.cta.secondary{
-      background: rgba(255,255,255,.06);
+      background: var(--cta2-bg);
       color:var(--txt);
-      border:1px solid rgba(255,255,255,.14);
+      border:1px solid var(--cta2-stroke);
     }
+
     .ctaLeft{display:flex; align-items:center; gap:10px; min-width:0}
     .ctaTitle{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-    .ctaSub{font-size:12.5px; color:rgba(255,255,255,.72); font-weight:750; margin-top:2px}
+    .ctaSub{font-size:12.5px; color:var(--muted); font-weight:900; margin-top:2px}
+    body.light .ctaSub{color: rgba(8,18,35,.62);}
     .ctaText{display:flex; flex-direction:column; min-width:0}
     .ico{
       width:42px; height:42px; border-radius:14px;
@@ -151,37 +315,47 @@
       background: rgba(255,255,255,.06);
       border:1px solid rgba(255,255,255,.12);
     }
+    body.light a.cta.secondary .ico{
+      background: rgba(11,42,91,.06);
+      border-color: rgba(11,42,91,.12);
+    }
 
     .side{padding:18px; display:flex; flex-direction:column; gap:12px; position:relative;}
-    .panel{border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); border-radius:18px; padding:14px;}
-    .panel h2{margin:0 0 10px; font-size:14.5px; font-weight:950; display:flex; align-items:center; justify-content:space-between; color:rgba(255,255,255,.9);}
+    .panel{border:1px solid var(--stroke); background: rgba(255,255,255,.04); border-radius:18px; padding:14px;}
+    body.light .panel{background: rgba(255,255,255,.70)}
+    .panel h2{margin:0 0 10px; font-size:14.5px; font-weight:1100; display:flex; align-items:center; justify-content:space-between; color:var(--txt);}
 
     .kv{display:grid; grid-template-columns: 1fr; gap:10px;}
     .row{
       display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
       padding:10px 10px;
       border-radius:14px;
-      border:1px solid rgba(255,255,255,.10);
+      border:1px solid var(--stroke);
       background: rgba(0,0,0,.10);
     }
-    .row b{font-weight:950}
-    .row span{color:var(--muted); font-weight:750; font-size:13px; line-height:1.5}
+    body.light .row{background: rgba(11,42,91,.05)}
+    .row b{font-weight:1100}
+    .row span{color:var(--muted); font-weight:900; font-size:13px; line-height:1.5}
 
     .social{display:flex; flex-wrap:wrap; gap:10px;}
     a.pill{
       text-decoration:none;
-      color:rgba(255,255,255,.88);
-      border:1px solid rgba(255,255,255,.14);
+      color:var(--txt);
+      border:1px solid var(--stroke);
       background: rgba(255,255,255,.06);
       padding:10px 12px;
       border-radius:999px;
-      font-weight:900;
+      font-weight:1100;
       font-size:13px;
       display:inline-flex; align-items:center; gap:8px;
       transition:.18s;
     }
+    body.light a.pill{background: rgba(255,255,255,.75)}
     a.pill:hover{transform:translateY(-1px); background:rgba(255,255,255,.09)}
-    .footer{margin-top:16px; text-align:center; color:rgba(255,255,255,.55); font-size:12px; line-height:1.8;}
+    body.light a.pill:hover{background: rgba(255,255,255,.88)}
+    a.pill:focus{outline:none; box-shadow: var(--focus)}
+
+    .footer{margin-top:16px; text-align:center; color:var(--muted); font-size:12px; line-height:1.8;}
 
     .floatWA{
       position:fixed;
@@ -190,60 +364,75 @@
       display:flex; gap:10px; align-items:center;
       padding:12px 14px;
       border-radius:999px;
-      background: linear-gradient(135deg, rgba(45,212,191,.95), rgba(96,165,250,.90));
-      color:#061016;
+      background: var(--float-bg);
+      color: var(--float-txt);
       text-decoration:none;
-      font-weight:950;
-      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      font-weight:1100;
+      box-shadow: var(--shadow);
       border:1px solid rgba(255,255,255,.18);
       transition:.18s;
     }
     .floatWA:hover{transform:translateY(-1px)}
+    .floatWA:focus{outline:none; box-shadow: var(--focus)}
     .floatWA .bubble{
       width:34px; height:34px; border-radius:12px;
       background: rgba(255,255,255,.22);
       display:grid; place-items:center;
     }
 
+    /* Language mode */
     body.en{direction:ltr}
     body.en [data-ar]{display:none}
     body:not(.en) [data-en]{display:none}
+
+    /* Accessibility helpers */
+    .sr-only{
+      position:absolute; width:1px; height:1px;
+      padding:0; margin:-1px; overflow:hidden;
+      clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
   </style>
 </head>
 
 <body>
   <!-- =========================
-       CONFIG (جاهز بالكامل)
+       CONFIG (Edit here only)
   ========================== -->
   <script>
     const CONFIG = {
       brand_ar: "صيدليات نور",
       brand_en: "Nour Pharmacies",
+
       tagline_ar: "خدمة 24 ساعة — أوردر مكالمة أو واتساب يوصلك بديلفري سريع",
       tagline_en: "Open 24/7 — Order by call or WhatsApp with fast delivery",
 
+      // WhatsApp must be international (Egypt): 2010....
       whatsapp: "201021235484",
       phone_main: "01021235484",
       phone_alt:  "01021235484",
 
+      // Put logo file in repo at: assets/logo.png
       logo_src: "assets/logo.png",
 
-      map_url: "https://maps.app.goo.gl/6PWSgvS4H5StcWGS7",
-      social_handle: "Nourpharmacies4u",
       website_url: "https://nour-pharmacies.com",
+      map_url: "https://maps.app.goo.gl/6PWSgvS4H5StcWGS7",
+
+      // Unified handle for social platforms
+      social_handle: "Nourpharmacies4u",
 
       hours_ar: "مفتوح 24 ساعة يوميًا",
       hours_en: "Open 24 hours daily",
 
-      // رسالة جاهزة للواتساب
       wa_text_ar: "عايز أعمل أوردر من صيدليات نور",
       wa_text_en: "I'd like to place an order from Nour Pharmacies"
     };
   </script>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <div class="wrap">
     <div class="topbar">
-      <div class="chip">
+      <div class="chip" aria-label="Status">
         <span class="dot"></span>
         <small data-ar>مفتوح الآن</small>
         <small data-en>Open Now</small>
@@ -251,9 +440,40 @@
         <b data-en>24/7 Service</b>
       </div>
 
-      <div class="langToggle">
-        <div class="btnSmall active" id="btnAr">AR</div>
-        <div class="btnSmall" id="btnEn">EN</div>
+      <!-- Premium Toggles -->
+      <div class="toggles" role="group" aria-label="Toggles">
+        <button class="btnToggle" id="btnDarkLight" type="button" aria-pressed="false" title="Dark / Light">
+          <span class="icon" id="modeIcon">🌙</span>
+          <span data-ar>الوضع</span><span data-en>Mode</span>
+          <span class="sr-only">Toggle dark/light</span>
+        </button>
+
+        <button class="btnToggle" id="btnAr" type="button" aria-pressed="true" title="Arabic">
+          <span class="icon">AR</span><span>AR</span>
+        </button>
+        <button class="btnToggle" id="btnEn" type="button" aria-pressed="false" title="English">
+          <span class="icon">EN</span><span>EN</span>
+        </button>
+
+        <button class="btnToggle" id="btnCopyLink" type="button" title="Copy Page Link">
+          <span class="icon">⧉</span>
+          <span data-ar>نسخ الرابط</span><span data-en>Copy Link</span>
+        </button>
+
+        <button class="btnToggle" id="btnCopyNumber" type="button" title="Copy Phone Number">
+          <span class="icon">☎</span>
+          <span data-ar>نسخ الرقم</span><span data-en>Copy Number</span>
+        </button>
+
+        <button class="btnToggle" id="btnCopyWhatsApp" type="button" title="Copy WhatsApp Link">
+          <span class="icon">💬</span>
+          <span data-ar>نسخ واتساب</span><span data-en>Copy WhatsApp</span>
+        </button>
+
+        <button class="btnToggle" id="btnShare" type="button" title="Share">
+          <span class="icon">⤴</span>
+          <span data-ar>مشاركة</span><span data-en>Share</span>
+        </button>
       </div>
     </div>
 
@@ -315,8 +535,7 @@
               <div class="ctaText">
                 <div class="ctaTitle" data-ar>الموقع الرسمي</div>
                 <div class="ctaTitle" data-en>Official Website</div>
-                <div class="ctaSub" data-ar>nour-pharmacies.com</div>
-                <div class="ctaSub" data-en>nour-pharmacies.com</div>
+                <div class="ctaSub" id="siteSub"></div>
               </div>
             </div>
             <div>↗</div>
@@ -355,7 +574,7 @@
                   <b data-ar>أرقام التواصل</b><b data-en>Contact</b>
                   <div style="height:6px"></div>
                   <span id="phonesText"></span>
-                </div><div>📞</div>
+                </div><div>☎</div>
               </div>
               <div class="row">
                 <div>
@@ -400,6 +619,71 @@
     const $ = (id)=>document.getElementById(id);
     const setText = (el, text)=>{ if(el) el.textContent = text; };
 
+    function isEnglish(){ return document.body.classList.contains("en"); }
+
+    function showToast(message){
+      const t = $("toast");
+      t.textContent = message;
+      t.classList.add("show");
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(()=>t.classList.remove("show"), 1500);
+    }
+
+    async function copyText(text){
+      try{
+        if (navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      }catch(e){}
+      // Fallback
+      try{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      }catch(e){
+        return false;
+      }
+    }
+
+    function applyTheme(theme){
+      const isLight = theme === "light";
+      document.body.classList.toggle("light", isLight);
+      $("modeIcon").textContent = isLight ? "☀️" : "🌙";
+      localStorage.setItem("np_theme", theme);
+    }
+
+    function applyLang(lang){
+      const isEn = lang === "en";
+      document.body.classList.toggle("en", isEn);
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir  = isEn ? "ltr" : "rtl";
+
+      $("btnAr").classList.toggle("active", !isEn);
+      $("btnEn").classList.toggle("active", isEn);
+
+      $("btnAr").setAttribute("aria-pressed", String(!isEn));
+      $("btnEn").setAttribute("aria-pressed", String(isEn));
+
+      localStorage.setItem("np_lang", lang);
+    }
+
+    function normalizeDomain(url){
+      try{
+        const u = new URL(url);
+        return u.host;
+      }catch(e){
+        return url.replace(/^https?:\/\//, "").replace(/\/.*/, "");
+      }
+    }
+
     function init(){
       // Logo
       $("brandLogo").src = CONFIG.logo_src;
@@ -421,6 +705,7 @@
       // Website / Maps
       $("ctaSite").href = CONFIG.website_url;
       $("ctaMap").href = CONFIG.map_url;
+      setText($("siteSub"), normalizeDomain(CONFIG.website_url));
 
       // Quick info
       setText($("hoursText"), `${CONFIG.hours_ar} — ${CONFIG.hours_en}`);
@@ -435,25 +720,66 @@
 
       // Year
       setText($("y"), new Date().getFullYear());
-    }
 
-    // Language toggle
-    const btnAr = $("btnAr");
-    const btnEn = $("btnEn");
-    btnAr.addEventListener("click", ()=>{
-      document.body.classList.remove("en");
-      btnAr.classList.add("active");
-      btnEn.classList.remove("active");
-      document.documentElement.lang = "ar";
-      document.documentElement.dir = "rtl";
-    });
-    btnEn.addEventListener("click", ()=>{
-      document.body.classList.add("en");
-      btnEn.classList.add("active");
-      btnAr.classList.remove("active");
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
-    });
+      // Toggles: theme
+      $("btnDarkLight").addEventListener("click", ()=>{
+        const next = document.body.classList.contains("light") ? "dark" : "light";
+        applyTheme(next);
+        showToast(next === "light" ? (isEnglish() ? "Light mode" : "الوضع الفاتح") : (isEnglish() ? "Dark mode" : "الوضع الداكن"));
+      });
+
+      // Toggles: language
+      $("btnAr").addEventListener("click", ()=> applyLang("ar"));
+      $("btnEn").addEventListener("click", ()=> applyLang("en"));
+
+      // Copy: link
+      $("btnCopyLink").addEventListener("click", async ()=>{
+        const link = window.location.href;
+        const ok = await copyText(link);
+        showToast(ok ? (isEnglish() ? "Link copied" : "تم نسخ الرابط") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
+      });
+
+      // Copy: number
+      $("btnCopyNumber").addEventListener("click", async ()=>{
+        const ok = await copyText(CONFIG.phone_main);
+        showToast(ok ? (isEnglish() ? "Number copied" : "تم نسخ الرقم") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
+      });
+
+      // Copy: WhatsApp link
+      $("btnCopyWhatsApp").addEventListener("click", async ()=>{
+        const waLink = `https://wa.me/${CONFIG.whatsapp}`;
+        const ok = await copyText(waLink);
+        showToast(ok ? (isEnglish() ? "WhatsApp link copied" : "تم نسخ رابط واتساب") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
+      });
+
+      // Share (native + fallback)
+      $("btnShare").addEventListener("click", async ()=>{
+        const shareData = {
+          title: CONFIG.brand_en,
+          text: isEnglish() ? "Nour Pharmacies — 24/7 Service" : "صيدليات نور — خدمة 24 ساعة",
+          url: window.location.href
+        };
+        if (navigator.share){
+          try{
+            await navigator.share(shareData);
+          }catch(e){
+            // user cancelled -> no toast
+          }
+        }else{
+          const ok = await copyText(window.location.href);
+          showToast(ok ? (isEnglish() ? "Link copied (share not supported)" : "تم نسخ الرابط (المشاركة غير مدعومة)") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
+        }
+      });
+
+      // Load preferences
+      const savedTheme = localStorage.getItem("np_theme") || "dark";
+      const savedLang  = localStorage.getItem("np_lang") || "ar";
+      applyTheme(savedTheme);
+      applyLang(savedLang);
+
+      // Mark active state for theme toggle
+      $("btnDarkLight").classList.add("active");
+    }
 
     init();
   </script>

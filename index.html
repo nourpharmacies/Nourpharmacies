@@ -3,630 +3,3362 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b2a5b" />
+  <meta name="theme-color" content="#0B2A5B" />
   <meta name="description" content="Nour Pharmacies | صيدليات نور — خدمة 24 ساعة، طلبات واتساب ودليفري سريع." />
-  <title>صيدليات نور | Nour Pharmacies</title>
+  <title>صيدليات نور | Nour Pharmacies™ — V10</title>
 
   <style>
     /* =========================================================
-      Nour Pharmacies — Premium Link Landing (Single File)
-      Features:
-      - GitHub Pages-ready
-      - Egyptian Blue + Golden Yellow palette only
-      - Dark/Light toggle (persisted)
-      - AR/EN toggle (persisted)
-      - Copy: Page Link / Phone Number / WhatsApp Link
-      - Share button (Web Share API + fallback)
-      Notes:
-      - Put logo at: assets/logo.png
+      Nour Pharmacies™ — V10
+      Upgrades vs V9:
+      - Cleaner hierarchy + tighter typography (less “cardy” noise)
+      - Mobile-first Bottom Action Bar (WhatsApp Order + Call + Map)
+      - CTA micro-interactions, better tap targets
+      - Improved modal (identity) with compact sections + close affordances
+      - “Quick Copy” panel in Buy section (copy all / copy key links)
+      - Active nav underline + simpler pill styling
+      - Keep: logo-only palette, compact digits only, merged Buy+Contacts,
+              classic WhatsApp CTA label + prefilled message
     ========================================================== */
 
     :root{
-      --blue:#0b2a5b;         /* Egyptian Blue */
-      --blue2:#113a7a;        /* Blue accent */
-      --blue3:#071a3a;        /* Deep blue */
-      --gold:#d4a417;         /* Golden Yellow */
+      /* Logo-only palette */
+      --b1:#0B2A5B;  --b2:#0F3C8C;  --b3:#1E56B5;  --b4:#2F74D0;  --b5:#4A8FF5;
+      --g1:#B8860B;  --g2:#D4A017;  --g3:#F2C230;  --g4:#FFD24C;  --g5:#FFE07A;
+      --w1:#F5F7FA;  --w2:#FFFFFF;
 
-      --radius: 22px;
-      --shadow: 0 22px 60px rgba(0,0,0,.35);
+      --bg: radial-gradient(980px 560px at 14% -5%, rgba(74,143,245,.22), transparent 60%),
+            radial-gradient(920px 460px at 92% 0%, rgba(212,160,23,.18), transparent 58%),
+            linear-gradient(180deg, var(--b1), var(--b2));
 
-      /* Default theme = Dark */
-      --bg1: #061226;
-      --bg2: #081b3a;
+      --text: var(--w2);
+      --muted: rgba(255,255,255,.80);
 
-      --card: rgba(255,255,255,.06);
-      --stroke: rgba(255,255,255,.14);
+      --surface: rgba(255,255,255,.10);
+      --surface2: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.18);
+      --stroke2: rgba(255,255,255,.26);
 
-      --txt: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.70);
+      --shadow: 0 18px 50px rgba(11,42,91,.35);
+      --radius: 20px;
 
-      --chip: rgba(255,255,255,.07);
-      --chip-stroke: rgba(255,255,255,.14);
+      --accent: var(--g2);
+      --focus: 0 0 0 2px rgba(255,210,76,.35), 0 0 0 6px rgba(74,143,245,.18);
 
-      --cta-bg: linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.86));
-      --cta-txt: rgba(6,10,18,.92);
+      --btnP-bg: var(--g2);
+      --btnP-text: var(--b1);
 
-      --cta2-bg: rgba(255,255,255,.07);
-      --cta2-stroke: rgba(255,255,255,.14);
+      --btnS-bg: rgba(255,255,255,.08);
+      --btnS-text: var(--w2);
+      --btnS-stroke: var(--g2);
 
-      --float-bg: linear-gradient(135deg, rgba(212,164,23,.95), rgba(17,58,122,.92));
-      --float-txt: #061016;
-
-      --focus: 0 0 0 2px rgba(212,164,23,.22), 0 0 0 6px rgba(11,42,91,.18);
+      --header-bg: rgba(11,42,91,.88);
+      --footer-bg: rgba(15,60,140,.92);
     }
 
-    /* Light theme overrides */
     body.light{
-      --bg1: #f6f8ff;
-      --bg2: #eef3ff;
+      --bg: radial-gradient(980px 560px at 14% -5%, rgba(74,143,245,.16), transparent 60%),
+            radial-gradient(920px 460px at 92% 0%, rgba(212,160,23,.12), transparent 58%),
+            linear-gradient(180deg, var(--w1), var(--w2));
 
-      --card: rgba(11,42,91,.06);
+      --text: var(--b1);
+      --muted: rgba(11,42,91,.70);
+
+      --surface: rgba(255,255,255,.94);
+      --surface2: rgba(245,247,250,.96);
       --stroke: rgba(11,42,91,.14);
+      --stroke2: rgba(11,42,91,.20);
 
-      --txt: rgba(8,18,35,.90);
-      --muted: rgba(8,18,35,.66);
+      --shadow: 0 16px 44px rgba(11,42,91,.16);
 
-      --chip: rgba(255,255,255,.70);
-      --chip-stroke: rgba(11,42,91,.14);
+      --btnP-bg: var(--b1);
+      --btnP-text: var(--w2);
 
-      --cta-bg: linear-gradient(135deg, rgba(11,42,91,.95), rgba(17,58,122,.92));
-      --cta-txt: rgba(255,255,255,.96);
+      --btnS-bg: rgba(255,255,255,.94);
+      --btnS-text: var(--b1);
+      --btnS-stroke: var(--b1);
 
-      --cta2-bg: rgba(255,255,255,.72);
-      --cta2-stroke: rgba(11,42,91,.16);
-
-      --float-bg: linear-gradient(135deg, rgba(11,42,91,.94), rgba(212,164,23,.94));
-      --float-txt: rgba(255,255,255,.96);
-
-      --shadow: 0 18px 50px rgba(11,42,91,.18);
+      --header-bg: rgba(245,247,250,.96);
+      --footer-bg: rgba(245,247,250,.96);
     }
 
     *{box-sizing:border-box}
     html,body{height:100%}
-
+    html{scroll-behavior:smooth}
     body{
       margin:0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
-      color:var(--txt);
-      background:
-        radial-gradient(900px 600px at 85% 10%, rgba(212,164,23,.14), transparent 60%),
-        radial-gradient(900px 600px at 10% 25%, rgba(11,42,91,.22), transparent 55%),
-        radial-gradient(900px 600px at 50% 95%, rgba(17,58,122,.16), transparent 55%),
-        linear-gradient(180deg, var(--bg1), var(--bg2));
+      background: var(--bg);
+      color: var(--text);
       overflow-x:hidden;
     }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:16px 16px 160px}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-    .wrap{max-width:980px; margin:0 auto; padding:26px 16px 128px}
-
-    .topbar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:14px;
-      flex-wrap:wrap;
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:900;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent);
     }
-
-    .chip{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 12px;
-      border-radius:999px;
-      background:var(--chip);
-      border:1px solid var(--chip-stroke);
-      backdrop-filter: blur(10px);
+    .hRow{
+      max-width:1100px;margin:0 auto;padding:10px 16px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
     }
-    .chip small{color:var(--muted); font-weight:900}
-    .chip b{font-weight:1000; letter-spacing:.2px}
-    .dot{
-      width:8px; height:8px; border-radius:50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(212,164,23,.16);
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+    .logo{
+      width:40px;height:40px;border-radius:14px;overflow:hidden;
+      border:1px solid var(--accent);
+      background: var(--w2);
+      flex:0 0 auto;
+      display:grid;place-items:center;
     }
-
-    .toggles{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      flex-wrap:wrap;
-      justify-content:flex-end;
+    .logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+    .fallbackMark{
+      width:100%;height:100%;
+      display:none;place-items:center;
+      font-weight:1400;color:var(--b1);
+      letter-spacing:.5px;
     }
+    .bText{min-width:0;display:flex;flex-direction:column;gap:1px}
+    .bTitle{font-weight:1300;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bSub{font-weight:950;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    .btnToggle{
-      cursor:pointer;
-      border:1px solid var(--stroke);
+    .openChip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--accent);
       background: rgba(255,255,255,.06);
-      color:var(--txt);
-      padding:9px 11px;
-      border-radius:14px;
-      font-weight:1000;
-      font-size:12.8px;
-      transition:.18s;
-      user-select:none;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
+      font-weight:1100;font-size:12.5px;
       white-space:nowrap;
     }
-    body.light .btnToggle{ background: rgba(255,255,255,.72); }
+    body.light .openChip{background: rgba(255,255,255,.94)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
-    .btnToggle:hover{transform:translateY(-1px)}
-    .btnToggle:focus{outline:none; box-shadow: var(--focus)}
-    .btnToggle.active{
-      border-color: rgba(212,164,23,.60);
-      box-shadow: 0 0 0 2px rgba(212,164,23,.16) inset;
+    /* Controls */
+    .hActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+    .seg{
+      display:inline-flex;border:1px solid var(--btnS-stroke);
+      background: rgba(255,255,255,.06);
+      border-radius:999px;overflow:hidden;
     }
-    .btnToggle .icon{
-      width:18px; height:18px;
-      display:grid; place-items:center;
-      border-radius:8px;
-      background: rgba(212,164,23,.18);
-      border:1px solid rgba(212,164,23,.24);
+    body.light .seg{background: rgba(255,255,255,.94)}
+    .seg button{
+      border:0;outline:none;background:transparent;
+      padding:9px 12px;
+      color: var(--btnS-text);
+      font-weight:1200;font-size:12.6px;
+      cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;
+      transition:.14s;
+    }
+    body.light .seg button{color: var(--b1)}
+    .seg button:focus{box-shadow:var(--focus);z-index:1}
+    .seg button.active{background: var(--btnP-bg);color: var(--btnP-text);}
+
+    .btn{
+      cursor:pointer;
+      padding:9px 11px;border-radius:14px;
+      border:1px solid var(--btnS-stroke);
+      background: var(--btnS-bg);
+      color: var(--btnS-text);
+      font-weight:1200;font-size:12.6px;
+      display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+      transition:.16s;
+      user-select:none;
+      text-decoration:none;
+    }
+    body.light .btn{color: var(--b1); border-color: var(--b1)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:focus{outline:none;box-shadow:var(--focus)}
+    .btn.primary{background: var(--btnP-bg); color: var(--btnP-text); border-color: var(--btnP-bg)}
+    .ico{
+      width:18px;height:18px;border-radius:8px;display:grid;place-items:center;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
       font-size:12px;
     }
+    body.light .ico{background: rgba(11,42,91,.08);border-color: rgba(11,42,91,.12)}
 
+    
+    /* Popup menu rail */
+    .hMenuWrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding: 0 16px 12px;
+    }
+    .hMenu{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    @media(max-width:820px){
+      .hMenuWrap{padding: 0 16px 12px}
+      .hMenu{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px}
+      .hMenu::-webkit-scrollbar{height:6px}
+      .hMenu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+      body.light .hMenu::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+    }
+
+
+    /* Nav */
+    .hNav{
+      max-width:1100px;margin:0 auto;padding:0 16px 10px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .navPills{display:flex;flex-wrap:wrap;gap:10px}
+    .pill{
+      text-decoration:none;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:1200;font-size:13px;
+      display:inline-flex;align-items:center;gap:8px;
+      transition:.16s;
+      cursor:pointer;
+      position:relative;
+    }
+    body.light .pill{background: rgba(255,255,255,.94); color: var(--b1); border-color: rgba(11,42,91,.14)}
+    .pill:hover{transform:translateY(-1px)}
+    .pill:focus{outline:none;box-shadow:var(--focus)}
+    .pill.active{border-color: var(--accent)}
+    .pill.active::after{
+      content:"";
+      position:absolute;
+      left:14px; right:14px; bottom:6px;
+      height:2px;border-radius:999px;
+      background: var(--accent);
+      opacity:.9;
+    }
+
+    /* Toast */
     .toast{
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1000;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--stroke);
-      background: rgba(0,0,0,.35);
-      color: rgba(255,255,255,.95);
-      font-weight: 1000;
-      font-size: 12.5px;
-      backdrop-filter: blur(10px);
-      opacity: 0;
-      pointer-events: none;
-      transition: .22s;
+      position:fixed;left:50%;top:92px;transform:translateX(-50%);
+      background: var(--b1);color: var(--w2);
+      border:1px solid var(--accent);
+      padding:10px 12px;border-radius:999px;
+      font-weight:1100;font-size:12.5px;
+      opacity:0;pointer-events:none;transition:.22s;
       box-shadow: var(--shadow);
       max-width: calc(100vw - 24px);
-      text-align:center;
-      line-height:1.35;
+      text-align:center;line-height:1.35;
+      z-index:1000;
     }
-    body.light .toast{
-      background: rgba(255,255,255,.82);
-      color: rgba(8,18,35,.92);
-    }
-    .toast.show{opacity:1; transform: translateX(-50%) translateY(2px);}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(2px)}
 
-    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px; align-items:stretch;}
-    @media (max-width: 860px){ .hero{grid-template-columns:1fr} }
-
+    /* Cards / layout */
+    .grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:stretch}
+    @media(max-width:980px){.grid2{grid-template-columns:1fr}}
     .card{
-      background:var(--card);
-      border:1px solid var(--stroke);
       border-radius:var(--radius);
-      box-shadow:var(--shadow);
+      background: var(--surface);
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
       overflow:hidden;
-      position:relative;
     }
-    .card::before{
-      content:"";
-      position:absolute; inset:-1px;
-      background:
-        radial-gradient(420px 240px at 28% 0%, rgba(212,164,23,.18), transparent 62%),
-        radial-gradient(560px 320px at 100% 45%, rgba(11,42,91,.22), transparent 60%);
-      opacity:.95; pointer-events:none;
-      mask: linear-gradient(#000, transparent 80%);
+    .card.alt{background: var(--surface2);border-color: var(--stroke2)}
+    .section{margin-top:14px}
+    .sHead{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      margin:4px 2px 10px;
     }
+    .sTitle{margin:0;font-size:15.5px;font-weight:1300;display:flex;align-items:center;gap:10px}
+    .sHint{margin:0;color:var(--muted);font-weight:950;font-size:12.6px;line-height:1.6}
 
-    .profile{padding:20px 18px 18px; position:relative;}
-    .brandRow{display:flex; align-items:center; justify-content:space-between; gap:12px;}
-    .logoBox{display:flex; align-items:center; gap:12px; min-width:0;}
-
-    .logo{
-      width:60px; height:60px; border-radius:18px;
-      background: linear-gradient(135deg, rgba(212,164,23,.18), rgba(11,42,91,.18));
-      border:1px solid rgba(212,164,23,.26);
-      overflow:hidden;
+    /* Hero */
+    .hero{padding:18px}
+    .heroTop{display:flex;gap:12px;align-items:center;min-width:0}
+    .logoBig{
+      width:74px;height:74px;border-radius:22px;overflow:hidden;
+      border:2px solid var(--accent);
+      background: var(--w2);
       flex:0 0 auto;
-      display:grid; place-items:center;
+      display:grid;place-items:center;
     }
-    .logo img{
-      width:100%; height:100%;
-      object-fit:contain;
-      background: rgba(255,255,255,.02);
-      display:block;
-      padding: 6px;
-    }
-    body.light .logo img{background: rgba(255,255,255,.60);}
+    .logoBig img{width:100%;height:100%;object-fit:contain;padding:6px}
+    .tWrap{min-width:0}
+    .h1{margin:0;font-size:24px;font-weight:1400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .lead{margin:6px 0 0;color:var(--muted);font-weight:950;font-size:13.6px;line-height:1.7}
 
-    .titles{min-width:0}
-    .titles h1{
-      margin:0;
-      font-size:22px;
-      line-height:1.2;
-      font-weight:1100;
-      white-space:nowrap;
-      overflow:hidden;
-      text-overflow:ellipsis;
-      letter-spacing:.2px;
-    }
-    .titles p{
-      margin:6px 0 0;
-      color:var(--muted);
-      font-size:13.6px;
-      line-height:1.6;
-    }
-
-    .badges{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;}
+    .badgeRow{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
     .badge{
-      display:inline-flex; align-items:center; gap:8px;
-      padding:9px 10px;
-      border-radius:999px;
-      border:1px solid rgba(212,164,23,.18);
-      background: rgba(212,164,23,.08);
-      color:var(--txt);
-      font-weight:1000;
-      font-size:12.5px;
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 10px;border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:1100;font-size:12.5px;
     }
-    body.light .badge{
-      background: rgba(212,164,23,.10);
-      border-color: rgba(11,42,91,.12);
-    }
+    body.light .badge{background: rgba(245,247,250,.94);border-color: rgba(11,42,91,.12)}
 
-    .ctaGrid{
-      padding:0 18px 18px;
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:10px;
-      position:relative;
-    }
-    @media (max-width: 520px){ .ctaGrid{grid-template-columns:1fr} }
-
-    a.cta{
+    /* CTA Row */
+    .ctaRow{padding:0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:560px){.ctaRow{grid-template-columns:1fr}}
+    .cta{
       text-decoration:none;
-      color:var(--cta-txt);
-      background: var(--cta-bg);
-      border:1px solid rgba(255,255,255,.35);
       border-radius:16px;
       padding:14px 14px;
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      font-weight:1100;
-      transition:.18s;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      font-weight:1300;
+      border:1px solid var(--accent);
+      transition:.16s;
+      min-height:72px;
+      position:relative;
+      isolation:isolate;
     }
-    body.light a.cta{border-color: rgba(255,255,255,.08)}
-    a.cta:hover{transform:translateY(-1px); filter:saturate(1.05)}
-    a.cta:focus{outline:none; box-shadow: var(--focus)}
-    a.cta.secondary{
-      background: var(--cta2-bg);
-      color:var(--txt);
-      border:1px solid var(--cta2-stroke);
-    }
-
-    .ctaLeft{display:flex; align-items:center; gap:10px; min-width:0}
-    .ctaTitle{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-    .ctaSub{font-size:12.5px; color:var(--muted); font-weight:900; margin-top:2px}
-    body.light .ctaSub{color: rgba(8,18,35,.62);}
-    .ctaText{display:flex; flex-direction:column; min-width:0}
-    .ico{
-      width:42px; height:42px; border-radius:14px;
-      display:grid; place-items:center;
-      background: rgba(0,0,0,.12);
-      border:1px solid rgba(0,0,0,.08);
+    .cta:focus{outline:none;box-shadow:var(--focus)}
+    .cta:hover{transform:translateY(-1px)}
+    .cta.primary{background: var(--btnP-bg);color: var(--btnP-text)}
+    .cta.secondary{background: var(--btnS-bg);color: var(--btnS-text)}
+    body.light .cta.secondary{color: var(--b1); border-color: var(--b1)}
+    .ctaLeft{display:flex;align-items:center;gap:10px;min-width:0}
+    .ctaIcon{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
       flex:0 0 auto;
     }
-    a.cta.secondary .ico{
+    body.light .ctaIcon{background: rgba(11,42,91,.08);border-color: rgba(11,42,91,.12)}
+    .ctaText{min-width:0;display:flex;flex-direction:column}
+    .ctaTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ctaSub{margin-top:2px;font-size:12.4px;color:var(--muted);font-weight:1050}
+    .cta.primary .ctaSub{color: rgba(11,42,91,.82)}
+    body.light .cta.primary .ctaSub{color: rgba(255,255,255,.84)}
+    body.light .ctaSub{color: rgba(11,42,91,.62)}
+    .cta::before{
+      content:"";
+      position:absolute;inset:0;
+      background: radial-gradient(220px 160px at 20% 20%, rgba(255,224,122,.22), transparent 55%);
+      opacity:.0;
+      transition:.16s;
+      z-index:-1;
+    }
+    .cta:hover::before{opacity:1}
+
+    .scrollHintWrap{padding:0 18px 18px;display:flex;justify-content:center}
+    .scrollDown{
+      width:44px;height:44px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.24);
       background: rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.12);
-    }
-    body.light a.cta.secondary .ico{
-      background: rgba(11,42,91,.06);
-      border-color: rgba(11,42,91,.12);
-    }
-
-    .side{padding:18px; display:flex; flex-direction:column; gap:12px; position:relative;}
-    .panel{border:1px solid var(--stroke); background: rgba(255,255,255,.04); border-radius:18px; padding:14px;}
-    body.light .panel{background: rgba(255,255,255,.70)}
-    .panel h2{margin:0 0 10px; font-size:14.5px; font-weight:1100; display:flex; align-items:center; justify-content:space-between; color:var(--txt);}
-
-    .kv{display:grid; grid-template-columns: 1fr; gap:10px;}
-    .row{
-      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
-      padding:10px 10px;
-      border-radius:14px;
-      border:1px solid var(--stroke);
-      background: rgba(0,0,0,.10);
-    }
-    body.light .row{background: rgba(11,42,91,.05)}
-    .row b{font-weight:1100}
-    .row span{color:var(--muted); font-weight:900; font-size:13px; line-height:1.5}
-
-    .social{display:flex; flex-wrap:wrap; gap:10px;}
-    a.pill{
+      color: var(--text);
+      display:grid;place-items:center;
+      cursor:pointer;
+      transition:.16s;
       text-decoration:none;
-      color:var(--txt);
-      border:1px solid var(--stroke);
-      background: rgba(255,255,255,.06);
-      padding:10px 12px;
-      border-radius:999px;
-      font-weight:1100;
-      font-size:13px;
-      display:inline-flex; align-items:center; gap:8px;
-      transition:.18s;
     }
-    body.light a.pill{background: rgba(255,255,255,.75)}
-    a.pill:hover{transform:translateY(-1px); background:rgba(255,255,255,.09)}
-    body.light a.pill:hover{background: rgba(255,255,255,.88)}
-    a.pill:focus{outline:none; box-shadow: var(--focus)}
+    body.light .scrollDown{background: rgba(255,255,255,.94); color: var(--b1); border-color: rgba(11,42,91,.14)}
+    .scrollDown:hover{transform:translateY(-1px)}
+    .scrollDown:focus{outline:none;box-shadow:var(--focus)}
 
-    .footer{margin-top:16px; text-align:center; color:var(--muted); font-size:12px; line-height:1.8;}
-
-    .floatWA{
-      position:fixed;
-      left:16px; bottom:16px;
-      z-index:999;
-      display:flex; gap:10px; align-items:center;
-      padding:12px 14px;
-      border-radius:999px;
-      background: var(--float-bg);
-      color: var(--float-txt);
-      text-decoration:none;
-      font-weight:1100;
-      box-shadow: var(--shadow);
+    /* Side panels */
+    .side{padding:18px;display:flex;flex-direction:column;gap:12px}
+    .panel{
+      border-radius:18px;border:1px solid var(--stroke2);
+      background: var(--surface2);
+      padding:14px;
+    }
+    body.light .panel{background: rgba(245,247,250,.96)}
+    .panel h3{
+      margin:0 0 10px;font-size:14.5px;font-weight:1300;
+      display:flex;justify-content:space-between;align-items:center
+    }
+    .kv{display:grid;gap:10px}
+    .kvRow{
+      display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+      padding:10px;border-radius:14px;
       border:1px solid rgba(255,255,255,.18);
-      transition:.18s;
+      background: rgba(255,255,255,.06);
     }
-    .floatWA:hover{transform:translateY(-1px)}
-    .floatWA:focus{outline:none; box-shadow: var(--focus)}
-    .floatWA .bubble{
-      width:34px; height:34px; border-radius:12px;
-      background: rgba(255,255,255,.22);
-      display:grid; place-items:center;
+    body.light .kvRow{border-color: rgba(11,42,91,.12);background: rgba(255,255,255,.94)}
+    .kvRow b{font-weight:1300}
+    .kvRow span{display:block;margin-top:6px;color:var(--muted);font-weight:1050;font-size:13px;line-height:1.6}
+
+    .miniRow{display:flex;flex-wrap:wrap;gap:10px}
+    .miniBtn{
+      border:1px solid var(--btnS-stroke);
+      background: var(--btnS-bg);
+      color: var(--btnS-text);
+      padding:10px 12px;border-radius:999px;
+      font-weight:1300;font-size:13px;
+      display:inline-flex;align-items:center;gap:8px;
+      cursor:pointer;
+      transition:.16s;
+      text-decoration:none;
+    }
+    body.light .miniBtn{background: rgba(255,255,255,.94); color: var(--b1); border-color: var(--b1)}
+    .miniBtn.primary{background: var(--btnP-bg); color: var(--btnP-text); border-color: var(--btnP-bg)}
+    .miniBtn:hover{transform:translateY(-1px)}
+    .miniBtn:focus{outline:none;box-shadow:var(--focus)}
+
+    /* Unified section */
+    .uWrap{padding:16px}
+    .uGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:980px){.uGrid{grid-template-columns:1fr}}
+    .uCard{
+      border-radius:18px;border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      padding:12px;
+    }
+    body.light .uCard{border-color: rgba(11,42,91,.12);background: rgba(255,255,255,.94)}
+    .uTop{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .tag{
+      display:inline-flex;align-items:center;
+      padding:6px 10px;border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:1100;font-size:12px;
+    }
+    body.light .tag{background: rgba(255,255,255,.94);border-color: rgba(11,42,91,.12)}
+    .val{font-weight:1400}
+    .mut{margin:10px 0 0;color:var(--muted);font-weight:980;font-size:12.5px;line-height:1.7}
+
+    .quickCopy{
+      margin-top:12px;
+      border-radius:18px;
+      border:1px dashed rgba(255,255,255,.28);
+      background: rgba(255,255,255,.04);
+      padding:12px;
+    }
+    body.light .quickCopy{
+      border-color: rgba(11,42,91,.22);
+      background: rgba(245,247,250,.70);
+    }
+    .quickCopy h4{
+      margin:0 0 10px;font-weight:1400;font-size:13.8px;
+      display:flex;justify-content:space-between;align-items:center;
     }
 
-    /* Language mode */
+    /* Modal (Identity) */
+    .overlay{
+      position:fixed;inset:0;
+      background: rgba(11,42,91,.55);
+      opacity:0;pointer-events:none;
+      transition:.18s;
+      z-index:1200;
+    }
+    .overlay.show{opacity:1;pointer-events:auto}
+    .modal{
+      position:fixed;left:50%;top:50%;
+      transform:translate(-50%,-48%) scale(.98);
+      width:min(920px, calc(100vw - 24px));
+      max-height: calc(100vh - 120px);
+      overflow:auto;
+      background: var(--surface);
+      border:1px solid var(--stroke);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      opacity:0;pointer-events:none;
+      transition:.18s;
+      z-index:1300;
+    }
+    body.light .modal{background: rgba(255,255,255,.96)}
+    .modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+    .mHead{
+      position:sticky;top:0;
+      background: rgba(255,255,255,.06);
+      border-bottom: 1px solid var(--stroke);
+      padding:12px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      backdrop-filter: blur(10px);
+    }
+    body.light .mHead{background: rgba(245,247,250,.96)}
+    .mTitle{margin:0;font-weight:1500}
+    .mBody{padding:14px}
+    .idGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:820px){.idGrid{grid-template-columns:1fr}}
+    .idBlock{
+      border-radius:18px;border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+    }
+    body.light .idBlock{border-color: rgba(11,42,91,.12);background: rgba(255,255,255,.94)}
+    .idHead{
+      padding:11px 12px;font-weight:1300;
+      border-bottom:1px solid rgba(255,255,255,.18);
+      background: rgba(47,116,208,.22);
+    }
+    .idHead.gold{background: rgba(212,160,23,.22)}
+    body.light .idHead{background: rgba(47,116,208,.14)}
+    body.light .idHead.gold{background: rgba(212,160,23,.14)}
+    .idBody{padding:12px}
+    .idBody p{margin:0;color:var(--muted);font-weight:1050;line-height:1.8}
+    .idList{margin:10px 0 0;padding:0 18px 0 0}
+    body.en .idList{padding:0 0 0 18px}
+    .idList li{margin:8px 0;line-height:1.8;font-weight:1100}
+
+    /* Footer */
+    footer{
+      margin-top:18px;background: var(--footer-bg);
+      border-top: 2px solid var(--accent);
+    }
+    body.light footer{background: var(--w1)}
+    .fWrap{max-width:1100px;margin:0 auto;padding:16px 16px}
+    .fGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+    @media(max-width:980px){.fGrid{grid-template-columns:1fr}}
+    .fCard{
+      border-radius:18px;border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      padding:14px;
+    }
+    body.light .fCard{background: rgba(255,255,255,.94);border-color: rgba(11,42,91,.14)}
+    .fTitle{margin:0 0 10px;font-weight:1400;display:flex;justify-content:space-between;align-items:center}
+    .fText{margin:0;color:var(--muted);font-weight:980;font-size:12.6px;line-height:1.7}
+    .fLinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .fLinks a{
+      text-decoration:none;padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:1300;font-size:13px;
+      display:inline-flex;align-items:center;gap:8px;
+      transition:.16s;
+    }
+    body.light .fLinks a{background: rgba(245,247,250,.94); color: var(--b1); border-color: rgba(11,42,91,.14)}
+    .fLinks a:hover{transform:translateY(-1px)}
+    .legal{
+      margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+      color:var(--muted);font-weight:980;font-size:12px;line-height:1.6;
+    }
+    .legal a{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--accent)}
+    body.light .legal a{color: rgba(11,42,91,.70)}
+
+    /* Floating (desktop) */
+    .floatBar{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:10px;align-items:center;}
+    .fab{
+      width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+      background: linear-gradient(135deg, var(--g2), var(--b3));
+      color: var(--btnP-text);
+      display:grid;place-items:center;text-decoration:none;font-weight:1400;
+      box-shadow: var(--shadow);transition:.16s;
+    }
+    .fab.secondary{background: rgba(255,255,255,.10);color: var(--text);}
+    body.light .fab.secondary{background: rgba(255,255,255,.94);color: var(--b1);border-color: rgba(11,42,91,.14);}
+    .fab:hover{transform:translateY(-1px)}
+    .fab:focus{outline:none;box-shadow:var(--focus)}
+
+    /* Bottom Action Bar (mobile-first) */
+    .bottomBar{
+      position:fixed;
+      left:50%;
+      bottom:10px;
+      transform:translateX(-50%);
+      width:min(980px, calc(100vw - 20px));
+      z-index:1100;
+      display:flex;
+      gap:10px;
+      padding:10px;
+      border-radius:999px;
+      background: rgba(11,42,91,.72);
+      border:1px solid rgba(255,255,255,.20);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    body.light .bottomBar{
+      background: rgba(245,247,250,.86);
+      border-color: rgba(11,42,91,.16);
+    }
+    .bbBtn{
+      flex:1;
+      min-height:46px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      font-weight:1400;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+      transition:.16s;
+      cursor:pointer;
+      padding:10px 12px;
+      user-select:none;
+    }
+    body.light .bbBtn{
+      background: rgba(255,255,255,.94);
+      color: var(--b1);
+      border-color: rgba(11,42,91,.14);
+    }
+    .bbBtn.primary{
+      background: var(--btnP-bg);
+      color: var(--btnP-text);
+      border-color: var(--btnP-bg);
+    }
+    .bbBtn:hover{transform:translateY(-1px)}
+    .bbBtn:focus{outline:none;box-shadow:var(--focus)}
+    @media(min-width:980px){
+      /* keep it, but visually calmer on large screens */
+      .bottomBar{opacity:.85}
+      .bottomBar:hover{opacity:1}
+    }
+
+    /* Language switching */
     body.en{direction:ltr}
     body.en [data-ar]{display:none}
     body:not(.en) [data-en]{display:none}
+  
+    details > summary::-webkit-details-marker{display:none}
+    details > summary{display:flex;align-items:center;gap:10px;padding:6px 2px}
+    details[open] > summary{color: var(--accent)}
 
-    /* Accessibility helpers */
-    .sr-only{
-      position:absolute; width:1px; height:1px;
-      padding:0; margin:-1px; overflow:hidden;
-      clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  
+    /* Brand lockup */
+    .lockup{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .lockup .enName{font-weight:1600;font-size:14.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .lockup .enName .tm{font-weight:1600;font-size:11px;vertical-align:super;margin-inline-start:2px;color:var(--accent)}
+    .lockup .arName{font-weight:1450;font-size:13.2px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    body.light .lockup .arName{color:rgba(11,42,91,.70)}
+    .brandLine{
+      height:3px;border-radius:999px;
+      background: linear-gradient(90deg, var(--accent), rgba(255,255,255,.0));
+      opacity:.95;
+      margin-top:6px;
+      position:relative;
+      overflow:hidden;
     }
-  </style>
+    .brandLine::after{
+      content:"";
+      position:absolute;inset:-8px;
+      background: radial-gradient(180px 60px at 0% 50%, rgba(255,210,76,.55), transparent 60%);
+      animation: sweep 2.8s linear infinite;
+      transform: translateX(-40%);
+    }
+    @keyframes sweep{
+      0%{transform:translateX(-50%)}
+      100%{transform:translateX(160%)}
+    }
+
+    /* Hero brand title */
+    .heroBrand{
+      display:flex;flex-direction:column;gap:4px;min-width:0
+    }
+    .heroBrand .heroEn{
+      font-weight:1800;font-size:28px;letter-spacing:.2px;line-height:1.08
+    }
+    .heroBrand .heroEn .tm{font-weight:1800;font-size:14px;vertical-align:super;margin-inline-start:3px;color:var(--accent)}
+    .heroBrand .heroAr{
+      font-weight:1650;font-size:16px;color:var(--muted);line-height:1.2
+    }
+    body.light .heroBrand .heroAr{color:rgba(11,42,91,.68)}
+
+  
+    .card.heroCard{position:relative}
+    .card.heroCard::before{
+      content:"";
+      position:absolute;inset:-1px;
+      background:
+        radial-gradient(360px 240px at 18% 22%, rgba(255,210,76,.14), transparent 60%),
+        radial-gradient(520px 320px at 84% 30%, rgba(74,143,245,.16), transparent 62%);
+      pointer-events:none;
+      z-index:0;
+    }
+    .card.heroCard > *{position:relative;z-index:1}
+
+  
+    /* ===== Header restructuring (V15) ===== */
+    .hUtility{background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.10)}
+    body.light .hUtility{border-bottom: 1px solid rgba(11,42,91,.12)}
+    .utilRight{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .utilControls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .hNavWrap{background: rgba(255,255,255,.04); border-bottom: 2px solid var(--accent)}
+    body.light .hNavWrap{background: rgba(245,247,250,.92)}
+    .hBrandWrap{background: rgba(255,255,255,.03); border-bottom: 1px solid rgba(255,255,255,.10)}
+    body.light .hBrandWrap{background: rgba(255,255,255,.92); border-bottom: 1px solid rgba(11,42,91,.12)}
+    .hBrandRow{
+      max-width:1100px;margin:0 auto;padding:10px 16px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
+    }
+    .brandBtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+    /* Layout modes */
+    body.force-mobile .grid2{grid-template-columns:1fr !important}
+    body.force-mobile .floatBar{display:none}
+    body.force-mobile .bottomBar{display:flex}
+    body.force-mobile .wrap{padding-bottom:170px}
+    body.force-mobile .ctaRow{grid-template-columns:1fr}
+
+    body.force-desktop .floatBar{display:flex}
+    body.force-desktop .bottomBar{display:none}
+    body.force-desktop .grid2{grid-template-columns:1.05fr .95fr !important}
+    @media(max-width:980px){
+      body.force-desktop .wrap{max-width:1100px}
+    }
+
+    /* Make pills wrap nicely */
+    .hNav{padding:10px 16px}
+
+  
+    /* ===== Compact utility header (V17) ===== */
+    .hRow{align-items:center}
+    .brand{gap:10px}
+    .openChip{margin-inline-start:8px}
+    .utilControls{flex-wrap:nowrap}
+    .utilControls .seg{flex-wrap:nowrap}
+    .utilControls .btn{white-space:nowrap}
+    .utilControls{overflow:auto; scrollbar-width:thin}
+    .utilControls::-webkit-scrollbar{height:6px}
+    .utilControls::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    body.light .utilControls::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+
+    /* Reduce header vertical padding */
+    .hUtility .hRow{padding:10px 16px}
+    .hNav{padding:8px 16px}
+    .hBrandRow{padding:8px 16px}
+
+  
+    .logo{width:48px;height:48px}
+    .logo img{width:48px;height:48px}
+
+  
+    /* ===== Hard layout fixes (V18) ===== */
+    *, *::before, *::after{box-sizing:border-box}
+    header, .hUtility, .hNavWrap, .hBrandWrap{max-width:100%}
+    .hRow, .hNav, .hBrandRow{
+      max-width:1100px;
+      margin:0 auto;
+      width:100%;
+    }
+
+    /* Prevent any header children from escaping */
+    .hRow, .hNav, .hBrandRow, .brand, .utilRight, .utilControls, .navPills, .brandBtns{min-width:0; max-width:100%}
+
+    /* Keep controls inside bounds */
+    .utilRight{flex:1; min-width:260px}
+    .utilControls{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:nowrap;
+      max-width:100%;
+      overflow-x:auto;
+      padding-bottom:2px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .utilControls::-webkit-scrollbar{height:6px}
+    .utilControls::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    body.light .utilControls::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+
+    /* Make segments and buttons behave */
+    .btn, .pill, .seg button, .miniBtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      max-width:100%;
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+    .btn .ico, .pill .ico{flex:0 0 auto}
+    .btn span, .pill span{min-width:0}
+
+    /* Navigation pills: always stay inside and scroll if needed */
+    .navPills{
+      display:flex;
+      gap:10px;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      max-width:100%;
+      padding-bottom:2px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .navPills::-webkit-scrollbar{height:6px}
+    .navPills::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    body.light .navPills::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+
+    /* Brand buttons row: scroll instead of overflow */
+    .brandBtns{
+      display:flex;
+      gap:10px;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      max-width:100%;
+      padding-bottom:2px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .brandBtns::-webkit-scrollbar{height:6px}
+    .brandBtns::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    body.light .brandBtns::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+
+    /* Compact header spacing (keep small) */
+    .hUtility .hRow{padding:10px 12px}
+    .hNav{padding:8px 12px}
+    .hBrandRow{padding:8px 12px}
+
+    /* Responsive: stack safely on narrow screens (still clean) */
+    @media(max-width:860px){
+      .hRow{flex-wrap:wrap; gap:10px}
+      .utilRight{flex:1 1 100%; justify-content:flex-start}
+      .utilControls{width:100%}
+      .openChip{margin-inline-start:0}
+    }
+
+  
+    header{overflow-x:clip}
+  
+    /* ===== UX/UI Scale System (V19) ===== */
+    :root{
+      --radius-1: 12px;
+      --radius-2: 16px;
+      --shadow-1: 0 10px 28px rgba(0,0,0,.22);
+      --shadow-2: 0 8px 18px rgba(0,0,0,.16);
+
+      --fs-12: 12px;
+      --fs-13: 13px;
+      --fs-14: 14px;
+      --fs-15: 15px;
+      --fs-16: 16px;
+
+      --btn-h: 40px;           /* tap-friendly but compact */
+      --btn-pad-x: 12px;
+      --btn-gap: 8px;
+
+      --pill-h: 36px;
+      --pill-pad-x: 12px;
+
+      --seg-h: 38px;
+
+      --hdr-pad-y: 10px;
+      --hdr-pad-x: 12px;
+      --hdr-gap: 10px;
+    }
+
+    /* Use fluid scaling on wider screens */
+    @media(min-width:980px){
+      :root{
+        --btn-h: 42px;
+        --pill-h: 38px;
+        --seg-h: 40px;
+        --btn-pad-x: 14px;
+        --pill-pad-x: 14px;
+        --hdr-pad-y: 10px;
+        --hdr-pad-x: 16px;
+      }
+    }
+
+    @media(max-width:420px){
+      :root{
+        --btn-h: 38px;
+        --pill-h: 34px;
+        --seg-h: 36px;
+        --btn-pad-x: 10px;
+        --pill-pad-x: 10px;
+        --hdr-gap: 8px;
+      }
+    }
+
+    /* Typography: keep brand strong, controls compact */
+    body{font-size: var(--fs-14)}
+    .lead{font-size: clamp(13px, 1.8vw, 15px)}
+
+    .lockup .enName{font-size: 14.2px}
+    .lockup .arName{font-size: 13.0px}
+
+    /* Header paddings (tight + consistent) */
+    .hUtility .hRow{padding: var(--hdr-pad-y) var(--hdr-pad-x); gap: var(--hdr-gap)}
+    .hNav{padding: 8px var(--hdr-pad-x); gap: var(--hdr-gap)}
+    .hBrandRow{padding: 8px var(--hdr-pad-x); gap: var(--hdr-gap)}
+
+    /* Buttons */
+    .btn{
+      height: var(--btn-h);
+      padding: 0 var(--btn-pad-x);
+      border-radius: 999px;
+      font-size: 13px;
+      line-height: 1;
+      gap: var(--btn-gap);
+      box-shadow: none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn .ico{font-size: 14px}
+
+    /* Segments: unified sizing */
+    .seg{
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .seg button{
+      height: var(--seg-h);
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    /* Pills */
+    .pill{
+      height: var(--pill-h);
+      padding: 0 var(--pill-pad-x);
+      border-radius: 999px;
+      font-size: 12.5px;
+      gap: 8px;
+    }
+
+    /* Make scrollable rows feel polished */
+    .utilControls, .navPills, .brandBtns{
+      scroll-snap-type: x mandatory;
+    }
+    .utilControls > *, .navPills > *, .brandBtns > *{
+      scroll-snap-align: start;
+    }
+
+    /* Open chip compact */
+    .openChip{
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+    }
+    .openChip .dot{width:8px;height:8px}
+
+    /* Reduce header visual density while keeping contrast */
+    .hNavWrap{border-bottom-width: 1px}
+    .hBrandWrap{border-bottom-width: 1px}
+
+    /* Cards spacing system */
+    .section{scroll-margin-top: 210px}
+    @media(max-width:860px){ .section{scroll-margin-top: 250px} }
+
+    /* Primary CTA readability */
+    .ctaTitle{font-size: 13.5px}
+    .ctaSub{font-size: 12.5px}
+
+    /* Prevent icons causing width jumps */
+    .ico{display:inline-flex;align-items:center;justify-content:center;min-width:16px}
+
+    /* Visual rhythm: unify gaps */
+    .hBrandRow, .hNav{justify-content:space-between}
+
+  
+    .logo{width:44px;height:44px}
+    .logo img{width:44px;height:44px}
+  
+    /* Header alignment refinement */
+    .hRow{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .utilRight{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+    .utilControls{gap:10px}
+    @media(max-width:860px){
+      .hRow{justify-content:flex-start}
+      .utilRight{justify-content:flex-start}
+    }
+
+  
+    /* ===== UX Enhancements (V20) ===== */
+
+    html{scroll-behavior:smooth}
+    :focus-visible{outline:3px solid rgba(255,210,76,.55); outline-offset:2px; border-radius:10px}
+    body.light :focus-visible{outline:3px solid rgba(11,42,91,.35)}
+
+    /* Sticky header with compact-on-scroll */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      transform: translateZ(0);
+    }
+    body.hCompact .hBrandWrap{display:none}
+    body.hCompact .hNavWrap{border-bottom:1px solid rgba(255,255,255,.10)}
+    body.hCompact .hUtility .hRow{padding:8px var(--hdr-pad-x)}
+    body.hCompact .hNav{padding:7px var(--hdr-pad-x)}
+    body.hCompact .openChip{display:none}
+    body.hCompact .lockup .arName{display:none}
+    body.hCompact .brandLine{display:none}
+
+    /* Make header heights predictable for scroll-margin */
+    .hUtility, .hNavWrap, .hBrandWrap{position:relative}
+    .wrap{padding-top:10px}
+
+    /* Subtle section separators */
+    .section{position:relative}
+    .section::before{
+      content:"";
+      position:absolute;
+      top:-18px; left:0; right:0;
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+    }
+    body.light .section::before{
+      background: linear-gradient(90deg, transparent, rgba(11,42,91,.12), transparent);
+    }
+
+    /* Improve card hierarchy */
+    .card{
+      border-radius: var(--radius-2);
+      box-shadow: var(--shadow-2);
+    }
+    body.light .card{box-shadow: 0 10px 20px rgba(0,0,0,.08)}
+
+    /* Make scrollable rows look like “chips rails” */
+    .utilControls, .navPills, .brandBtns{
+      mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    }
+    @media(max-width:520px){
+      .utilControls, .navPills, .brandBtns{
+        mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      }
+    }
+
+    /* Better tap targets + hover feedback */
+    .btn, .pill, .seg button, .miniBtn{
+      transition: transform .08s ease, filter .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover, .pill:hover, .seg button:hover, .miniBtn:hover{filter: brightness(1.03)}
+    .btn:active, .pill:active, .seg button:active, .miniBtn:active{transform: translateY(1px)}
+
+    /* Bottom bar polish */
+    .bottomBar{
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    body.light .bottomBar{border-top: 1px solid rgba(11,42,91,.12)}
+
+    /* Reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+
+  
+    /* Content enhancements (V21) */
+    .promiseRow{
+      display:flex;flex-wrap:wrap;gap:10px;
+      margin:12px 0 6px 0;
+    }
+    .promise{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:12.5px;
+    }
+    body.light .promise{
+      background: rgba(11,42,91,.05);
+      border:1px solid rgba(11,42,91,.12);
+    }
+    .kpiRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    @media(max-width:680px){.kpiRow{grid-template-columns:1fr}}
+    .kpi{
+      padding:14px;border-radius:16px;
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    body.light .kpi{
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(11,42,91,.12);
+    }
+    .kpi b{font-size:13px}
+    .kpi p{margin:6px 0 0 0;font-size:12.5px;color:var(--muted)}
+    .microNote{font-size:12.3px;color:var(--muted);margin-top:10px}
+    .faq details{padding:12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.10);background: rgba(255,255,255,.03)}
+    body.light .faq details{border:1px solid rgba(11,42,91,.12);background: rgba(255,255,255,.92)}
+    .faq details + details{margin-top:10px}
+
+  
+    /* ===== Structure + Control Overflow Fix (V24) ===== */
+    /* Ensure button labels never overflow their pills */
+    .btn span[data-ar], .btn span[data-en],
+    .pill span[data-ar], .pill span[data-en],
+    .seg button span[data-ar], .seg button span[data-en]{
+      display:inline-block;
+      min-width:0;
+      max-width: 18ch;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    /* Utility controls: keep inside viewport, no text spill */
+    .utilControls{max-width:100%}
+    .utilControls .btn{max-width:100%}
+    .utilControls .seg button{max-width:100%}
+
+    /* Make the 3 control groups fit better */
+    .utilControls .seg{flex:0 0 auto}
+    #btnTheme{padding:0 10px}
+    #btnTheme span[data-ar], #btnTheme span[data-en]{max-width:10ch}
+
+    /* Layout segment buttons are icon-first; cap label width more */
+    #btnLayoutAuto span[data-ar], #btnLayoutAuto span[data-en],
+    #btnLayoutMobile span[data-ar], #btnLayoutMobile span[data-en],
+    #btnLayoutDesktop span[data-ar], #btnLayoutDesktop span[data-en]{
+      max-width:8ch;
+    }
+
+    /* Very small screens: switch to icon-only labels for controls (prevents any overflow) */
+    @media(max-width:380px){
+      #btnTheme span[data-ar], #btnTheme span[data-en]{display:none}
+      #btnLayoutAuto span[data-ar], #btnLayoutAuto span[data-en]{display:none}
+      #btnLayoutMobile span[data-ar], #btnLayoutMobile span[data-en]{display:none}
+      #btnLayoutDesktop span[data-ar], #btnLayoutDesktop span[data-en]{display:none}
+      .utilControls{gap:8px}
+      .seg button{padding:0 10px}
+    }
+
+    /* Header structure: make utility row more stable */
+    .hUtility .hRow{align-items:center}
+    .utilRight{flex:0 1 auto}
+    .brand{flex:1 1 auto;min-width:0}
+    .lockup{min-width:0}
+
+    /* Prevent any accidental horizontal overflow */
+    body{overflow-x:hidden}
+    header{overflow-x:clip}
+
+
+    @media(max-width:860px){
+      .utilControls{flex-wrap:wrap; overflow-x:visible}
+      .utilControls .seg{flex:0 0 auto}
+    }
+
+  
+    /* ===== Ultra Compact Header (V25) ===== */
+
+    :root{
+      --btn-h: 32px;
+      --pill-h: 30px;
+      --seg-h: 30px;
+      --btn-pad-x: 8px;
+      --pill-pad-x: 10px;
+      --hdr-pad-y: 6px;
+      --hdr-pad-x: 10px;
+    }
+
+    .hUtility .hRow{
+      padding: var(--hdr-pad-y) var(--hdr-pad-x);
+      gap:8px;
+    }
+
+    .logo{
+      width:38px !important;
+      height:38px !important;
+    }
+    .logo img{
+      width:38px !important;
+      height:38px !important;
+    }
+
+    .lockup .enName{font-size:13px}
+    .lockup .arName{font-size:12px}
+
+    .openChip{
+      height:24px;
+      font-size:11px;
+      padding:0 8px;
+    }
+
+    /* Force controls all on ONE line */
+    .utilControls{
+      flex-wrap:nowrap !important;
+      overflow:hidden;
+      gap:6px;
+    }
+
+    .seg button,
+    .btn{
+      height: var(--seg-h);
+      font-size:11.5px;
+      padding:0 8px;
+      gap:5px;
+    }
+
+    .seg button span[data-ar],
+    .seg button span[data-en],
+    .btn span[data-ar],
+    .btn span[data-en]{
+      max-width:6ch;
+    }
+
+    /* On very small screens → icon only */
+    @media(max-width:360px){
+      .seg button span[data-ar],
+      .seg button span[data-en],
+      .btn span[data-ar],
+      .btn span[data-en]{
+        display:none;
+      }
+      .seg button,
+      .btn{
+        padding:0 6px;
+      }
+    }
+
+    .hNav{
+      padding:6px var(--hdr-pad-x);
+    }
+
+    .pill{
+      height: var(--pill-h);
+      font-size:11.5px;
+      padding:0 var(--pill-pad-x);
+    }
+
+    .hBrandWrap{
+      padding:0;
+    }
+
+
+  
+    /* ===== Header Layout Re-balance (V26) ===== */
+    :root{
+      --btn-h: 36px;
+      --pill-h: 34px;
+      --seg-h: 34px;
+      --btn-pad-x: 10px;
+      --pill-pad-x: 12px;
+      --hdr-pad-y: 8px;
+      --hdr-pad-x: 12px;
+      --hdr-gap: 10px;
+    }
+
+    /* Utility row spacing */
+    .hUtility .hRow{
+      padding: var(--hdr-pad-y) var(--hdr-pad-x);
+      gap: var(--hdr-gap);
+      align-items:center;
+    }
+
+    /* Logo + lockup scale */
+    .logo{width:42px !important;height:42px !important}
+    .logo img{width:42px !important;height:42px !important}
+    .lockup .enName{font-size:13.5px}
+    .lockup .arName{font-size:12.6px}
+    .brand{gap:10px}
+
+    /* Open chip stays near logo but compact */
+    .openChip{
+      height:28px;
+      padding:0 10px;
+      font-size:12px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+
+    /* Controls: single line, scroll if needed (never overflow outside header) */
+    .utilControls{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:nowrap !important;
+      overflow-x:auto !important;
+      overflow-y:hidden;
+      max-width: min(520px, 100%);
+      padding-bottom:2px;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:thin;
+    }
+    .utilControls::-webkit-scrollbar{height:6px}
+    .utilControls::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    body.light .utilControls::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+
+    /* Buttons sizing */
+    .btn{
+      height: var(--btn-h) !important;
+      padding: 0 var(--btn-pad-x) !important;
+      font-size: 12px !important;
+      gap: 7px !important;
+    }
+    .btn .ico{font-size:13px}
+
+    .seg button{
+      height: var(--seg-h) !important;
+      padding: 0 12px !important;
+      font-size: 12px !important;
+      gap: 6px !important;
+    }
+
+    /* Labels should fit better */
+    .seg button span[data-ar], .seg button span[data-en],
+    .btn span[data-ar], .btn span[data-en]{
+      max-width: 10ch !important;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      line-height:1;
+    }
+
+    /* Right area alignment */
+    .utilRight{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      min-width:0;
+      flex:0 1 auto;
+    }
+
+    /* Nav padding + pills */
+    .hNav{padding: 8px var(--hdr-pad-x) !important}
+    .pill{
+      height: var(--pill-h) !important;
+      padding: 0 var(--pill-pad-x) !important;
+      font-size: 12px !important;
+      gap: 8px !important;
+    }
+
+    /* Brand buttons row: also single-line scroll */
+    .hBrandRow{padding:8px var(--hdr-pad-x) !important}
+    .brandBtns{
+      gap:8px !important;
+      overflow-x:auto !important;
+      flex-wrap:nowrap !important;
+      -webkit-overflow-scrolling:touch;
+    }
+    .brandBtns::-webkit-scrollbar{height:6px}
+    .brandBtns::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    body.light .brandBtns::-webkit-scrollbar-thumb{background:rgba(11,42,91,.18)}
+
+    /* Small screens: hide Arabic lockup line and keep everything readable */
+    @media(max-width:420px){
+      .lockup .arName{display:none}
+      .openChip{display:none}
+      .utilControls{max-width:100%}
+    }
+
+  
+    /* ===== Ultra-compact Controls (V27) ===== */
+    :root{
+      --btn-h: 32px;
+      --seg-h: 32px;
+      --pill-h: 32px;
+      --btn-pad-x: 9px;
+      --pill-pad-x: 11px;
+      --hdr-pad-y: 7px;
+      --hdr-pad-x: 12px;
+    }
+
+    /* Keep brand readable but smaller */
+    .logo{width:40px !important;height:40px !important}
+    .logo img{width:40px !important;height:40px !important}
+    .lockup .enName{font-size:13.2px}
+    .lockup .arName{font-size:12.3px}
+    .openChip{height:26px;font-size:11.5px;padding:0 9px}
+
+    /* Controls can wrap to a second line (better than overflowing) */
+    .utilRight{flex-wrap:wrap;justify-content:flex-end}
+    .utilControls{
+      max-width: min(520px, 100%);
+      flex-wrap:wrap !important;
+      overflow-x:visible !important;
+      row-gap:6px;
+      column-gap:8px;
+      padding-bottom:0;
+    }
+
+    .seg button{
+      height: var(--seg-h) !important;
+      padding: 0 10px !important;
+      font-size: 11.5px !important;
+      gap: 6px !important;
+    }
+    .btn{
+      height: var(--btn-h) !important;
+      padding: 0 var(--btn-pad-x) !important;
+      font-size: 11.5px !important;
+      gap: 6px !important;
+    }
+    .btn .ico{font-size:12.5px}
+
+    /* Slightly tighter pills */
+    .pill{
+      height: var(--pill-h) !important;
+      padding: 0 var(--pill-pad-x) !important;
+      font-size: 11.5px !important;
+    }
+
+    /* Shorter labels for controls only */
+    #btnTheme span[data-ar], #btnTheme span[data-en]{max-width:6ch !important}
+    #btnLayoutAuto span[data-ar], #btnLayoutAuto span[data-en],
+    #btnLayoutMobile span[data-ar], #btnLayoutMobile span[data-en],
+    #btnLayoutDesktop span[data-ar], #btnLayoutDesktop span[data-en]{max-width:6ch !important}
+
+    /* On very small screens, icon-first and hide labels for layout controls only */
+    @media(max-width:360px){
+      #btnLayoutAuto span[data-ar], #btnLayoutAuto span[data-en],
+      #btnLayoutMobile span[data-ar], #btnLayoutMobile span[data-en],
+      #btnLayoutDesktop span[data-ar], #btnLayoutDesktop span[data-en]{display:none}
+      #btnTheme span[data-ar], #btnTheme span[data-en]{display:none}
+      .seg button{padding:0 9px !important}
+      .btn{padding:0 8px !important}
+    }
+
+  
+    /* ===== Force Open Status = ON (Green) ===== */
+    .openChip{
+      background: rgba(0, 180, 90, 0.12) !important;
+      border: 1px solid rgba(0, 180, 90, 0.35) !important;
+    }
+    .openChip .dot{
+      background: #00C853 !important;
+      box-shadow: 0 0 8px rgba(0,200,83,.6);
+    }
+    body.light .openChip{
+      background: rgba(0, 150, 70, 0.12) !important;
+      border: 1px solid rgba(0, 150, 70, 0.35) !important;
+    }
+
+  
+/* ===== Button System Refinement (V29) ===== */
+
+/* Visual hierarchy */
+.btn.primary,
+.miniBtn.primary{
+  background: linear-gradient(135deg, #0B2A5B, #143C82);
+  border: 1px solid rgba(255,210,76,.35);
+  box-shadow: 0 6px 18px rgba(11,42,91,.35);
+}
+
+.btn.primary:hover,
+.miniBtn.primary:hover{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn.secondary,
+.miniBtn{
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+body.light .btn.secondary,
+body.light .miniBtn{
+  background: rgba(11,42,91,.05);
+  border: 1px solid rgba(11,42,91,.12);
+}
+
+.btn,
+.pill,
+.seg button,
+.miniBtn{
+  border-radius: 14px !important;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+.btn .ico,
+.pill .ico{
+  opacity: .9;
+}
+
+/* Better spacing between button groups */
+.utilControls{gap:10px}
+.brandBtns{gap:10px}
+.navPills{gap:10px}
+
+/* Ensure perfect vertical alignment */
+.btn,
+.seg button,
+.pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+}
+
+  
+    /* ===== Bottom CTA safe-area (V30) ===== */
+    :root{ --bbh: 0px; }
+
+    /* Reserve space so footer text is never hidden under BottomBar */
+    .wrap{ padding-bottom: calc(var(--bbh) + 28px) !important; }
+
+    /* Extra safety for very small screens */
+    footer{ padding-bottom: calc(var(--bbh) + 22px) !important; }
+
+    /* Ensure anchor scroll does not stop under sticky bars */
+    .section{ scroll-margin-bottom: calc(var(--bbh) + 24px); }
+
+  
+/* ===== Extra Footer Breathing Space (V31) ===== */
+
+/* Guarantee permanent visual space equal to BottomBar height */
+.footerSpacer{
+  height: calc(var(--bbh) + 40px);
+  width:100%;
+}
+
+footer{
+  margin-bottom: 0 !important;
+}
+
+/* Improve visual ending */
+footer .statement{
+  margin-bottom: 8px;
+}
+
+
+/* ===== Extended Scroll Space (V32) ===== */
+
+/* Large guaranteed scrollable space under footer */
+.footerSpacer{
+  height: calc(var(--bbh) + 160px) !important;
+}
+
+/* Also ensure body allows full scroll */
+html, body{
+  min-height: 100%;
+}
+
+
+/* ===== Contrast + Mobile Density (V33) ===== */
+
+/* Section spacing + visual rhythm */
+.section{padding:28px 0}
+@media(max-width:560px){
+  .section{padding:20px 0}
+  .card{padding:14px}
+}
+
+/* Improve card borders for both themes */
+.card{
+  border:1px solid rgba(255,255,255,.10);
+}
+body.light .card{
+  border:1px solid rgba(11,42,91,.12);
+}
+
+/* Unified button states */
+.btn, .pill, .seg button, .miniBtn, .cta{
+  transition: transform .08s ease, filter .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.btn:hover, .pill:hover, .seg button:hover, .miniBtn:hover, .cta:hover{filter:brightness(1.05)}
+.btn:active, .pill:active, .seg button:active, .miniBtn:active, .cta:active{transform:translateY(1px)}
+
+/* Dark mode colors (keep strong contrast) */
+body.dark .btn.secondary,
+body.dark .miniBtn,
+body.dark .pill{
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+}
+body.dark .btn.primary,
+body.dark .miniBtn.primary,
+body.dark .cta.primary{
+  background: linear-gradient(135deg, #0B2A5B, #143C82) !important;
+  border: 1px solid rgba(255,210,76,.40) !important;
+  box-shadow: 0 6px 18px rgba(11,42,91,.35) !important;
+}
+
+/* Light mode colors (clarity, avoid washed out) */
+body.light .btn.secondary,
+body.light .miniBtn,
+body.light .pill{
+  background: rgba(11,42,91,.05) !important;
+  border: 1px solid rgba(11,42,91,.16) !important;
+  color: rgba(11,42,91,.92) !important;
+}
+body.light .btn.primary,
+body.light .miniBtn.primary,
+body.light .cta.primary{
+  background: linear-gradient(135deg, #0B2A5B, #1C4AA3) !important;
+  border: 1px solid rgba(255,210,76,.55) !important;
+  box-shadow: 0 8px 18px rgba(11,42,91,.22) !important;
+  color: #fff !important;
+}
+body.light .btn:hover,
+body.light .pill:hover,
+body.light .seg button:hover,
+body.light .miniBtn:hover,
+body.light .cta:hover{
+  filter: brightness(1.03);
+}
+
+/* CTA cards contrast */
+body.dark .cta{
+  background: rgba(255,255,255,.05) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+}
+body.light .cta{
+  background: rgba(11,42,91,.04) !important;
+  border: 1px solid rgba(11,42,91,.12) !important;
+}
+
+/* Mobile density: keep buttons closer and avoid huge gaps */
+@media(max-width:560px){
+  .hNav{padding:6px 10px !important}
+  .hBrandRow{padding:6px 10px !important}
+  .hUtility .hRow{padding:7px 10px !important}
+
+  .navPills{gap:8px !important}
+  .brandBtns{gap:8px !important}
+  .utilControls{column-gap:8px !important; row-gap:6px !important}
+
+  .btn{padding:0 9px !important}
+  .seg button{padding:0 10px !important}
+  .pill{padding:0 10px !important}
+
+  /* Reduce card margins between stacked elements */
+  .card + .card{margin-top:12px !important}
+  .uGrid{gap:10px !important}
+  .kpiRow{gap:10px !important}
+}
+
+/* Improve readability for muted text in both modes */
+body.dark .mut{color: rgba(255,255,255,.78) !important}
+body.light .mut{color: rgba(11,42,91,.72) !important}
+
+/* Ensure outlines are visible */
+:focus-visible{outline-color: rgba(255,210,76,.55) !important}
+body.light :focus-visible{outline-color: rgba(11,42,91,.35) !important}
+
+
+/* ===== UX/UI Polish Pack (V34) ===== */
+
+/* Unified surface palette for both modes (only via current variables) */
+body.dark{
+  --surface-1: rgba(255,255,255,.04);
+  --surface-2: rgba(255,255,255,.06);
+  --border-1: rgba(255,255,255,.12);
+}
+body.light{
+  --surface-1: rgba(11,42,91,.04);
+  --surface-2: rgba(11,42,91,.06);
+  --border-1: rgba(11,42,91,.14);
+}
+
+/* Section headers: consistent spacing + subtle divider */
+.sHead{
+  margin-bottom: 12px;
+}
+.sTitle{
+  font-weight: 1700;
+  letter-spacing: .2px;
+}
+.sHead::after{
+  content:"";
+  display:block;
+  height:1px;
+  margin-top:10px;
+  background: linear-gradient(90deg, transparent, var(--border-1), transparent);
+}
+
+/* Cards: increase clarity */
+.card{
+  background: var(--surface-1) !important;
+}
+.uCard, .kpi{
+  background: var(--surface-2) !important;
+  border:1px solid var(--border-1) !important;
+}
+
+/* Buttons: make shapes consistent and text centered */
+.btn, .seg button, .pill, .miniBtn{
+  border-radius: 999px !important;
+  text-align:center;
+  justify-content:center;
+}
+.btn{min-width: 0}
+.btn span, .seg button span, .pill span, .miniBtn span{line-height:1}
+
+/* Icon alignment */
+.btn .ico, .pill .ico, .miniBtn .ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Better pressed state, no blur */
+.btn:active, .pill:active, .seg button:active, .miniBtn:active, .cta:active{
+  transform: translateY(1px) scale(.99) !important;
+}
+
+/* CTA blocks: tighten typography */
+.ctaTitle{font-weight: 1600}
+.ctaSub{opacity:.85}
+
+/* Reduce vertical gaps on mobile further */
+@media(max-width:560px){
+  .promiseRow{gap:8px}
+  .promise{padding:8px 10px}
+  .ctaRow{gap:10px}
+  .uWrap{gap:10px}
+  .miniRow{gap:8px}
+  .section{padding:18px 0}
+  .wrap{padding-left:12px;padding-right:12px}
+}
+
+/* Bottom bar density: keep usable but not bulky */
+.bottomBar{
+  padding: 10px 12px !important;
+  gap: 10px !important;
+}
+.bottomBar .ctaSmall, .bottomBar .btnSmall{
+  height: 40px !important;
+  border-radius: 999px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+}
+@media(max-width:560px){
+  .bottomBar{padding:9px 10px !important}
+  .bottomBar .ctaSmall, .bottomBar .btnSmall{
+    height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* Make nav rails look intentional */
+.navPills, .brandBtns, .utilControls{
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+/* Ensure footer statement readable in both modes */
+footer .statement{
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-1) !important;
+}
+
+
+/* ===== Light Mode Readability Fix (V35) ===== */
+
+/* Define explicit on-light text colors for buttons */
+body.light{
+  --onLightText: rgba(11,42,91,.94);
+  --onLightMuted: rgba(11,42,91,.78);
+  --onLightBorder: rgba(11,42,91,.18);
+  --onLightFill: rgba(11,42,91,.06);
+  --onLightFill2: rgba(11,42,91,.10);
+}
+
+/* Secondary buttons + pills: dark text (not blue-on-blue) */
+body.light .btn.secondary,
+body.light .miniBtn,
+body.light .pill,
+body.light .seg button{
+  color: var(--onLightText) !important;
+  background: rgba(255,255,255,.92) !important;
+  border: 1px solid var(--onLightBorder) !important;
+}
+
+/* Hover should increase contrast, not wash out */
+body.light .btn.secondary:hover,
+body.light .miniBtn:hover,
+body.light .pill:hover,
+body.light .seg button:hover{
+  background: rgba(255,255,255,.98) !important;
+  border-color: rgba(11,42,91,.26) !important;
+  filter:none !important;
+}
+
+/* Active/selected segment button: use solid Egyptian blue with white text */
+body.light .seg button.active,
+body.light .seg button[aria-pressed="true"]{
+  background: #0B2A5B !important;
+  color: #fff !important;
+  border-color: rgba(255,210,76,.55) !important;
+  box-shadow: 0 8px 16px rgba(11,42,91,.18) !important;
+}
+
+/* Primary buttons already white text; enforce */
+body.light .btn.primary,
+body.light .miniBtn.primary,
+body.light .cta.primary{
+  color:#fff !important;
+}
+
+/* Ensure any active .btn (if used) stays readable */
+body.light .btn.active{
+  background:#0B2A5B !important;
+  color:#fff !important;
+  border-color: rgba(255,210,76,.55) !important;
+}
+
+/* Focus ring: gold on light mode (avoid blue ring on blue text) */
+body.light :focus-visible{
+  outline: 3px solid rgba(255,210,76,.70) !important;
+  outline-offset: 2px;
+}
+
+/* Checkbox-like selection / highlight used in nav */
+body.light .pill.active,
+body.light .pill[aria-current="true"]{
+  background: rgba(11,42,91,.10) !important;
+  border-color: rgba(11,42,91,.24) !important;
+  color: rgba(11,42,91,.96) !important;
+}
+
+/* CTA blocks in light mode: keep text dark */
+body.light .cta{
+  color: rgba(11,42,91,.95) !important;
+}
+body.light .cta .ctaSub{
+  color: rgba(11,42,91,.70) !important;
+}
+
+/* Open chip green must remain readable on light */
+body.light .openChip{
+  color: rgba(11,42,91,.92) !important;
+}
+
+
+/* ===== Structure + Branding Upgrade (V36) ===== */
+
+/* Global layout rhythm */
+.wrap{max-width:1100px;margin:0 auto}
+.section{padding:30px 0}
+@media(max-width:680px){ .section{padding:22px 0} }
+
+/* Clearer "divisions" between sections */
+.section + .section{margin-top:6px}
+.section .card{margin-top:12px}
+.section .card:first-of-type{margin-top:0}
+.section .card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  box-shadow: inset 0 0 0 1px var(--border-1);
+  opacity:.9;
+}
+.card{position:relative}
+
+/* Grid spacing consistency */
+.uWrap{gap:12px}
+.uGrid{gap:12px}
+.kpiRow{gap:12px}
+@media(max-width:560px){
+  .uWrap{gap:10px}
+  .uGrid{gap:10px}
+  .kpiRow{gap:10px}
+}
+
+/* Stronger theme tokens (keep readable) */
+body.dark{
+  --ink: rgba(255,255,255,.92);
+  --ink-muted: rgba(255,255,255,.78);
+  --surface-0: rgba(10,14,24,.92);
+  --surface-1: rgba(255,255,255,.045);
+  --surface-2: rgba(255,255,255,.065);
+  --border-1: rgba(255,255,255,.14);
+}
+body.light{
+  --ink: rgba(11,42,91,.96);
+  --ink-muted: rgba(11,42,91,.76);
+  --surface-0: rgba(255,255,255,.96);
+  --surface-1: rgba(11,42,91,.035);
+  --surface-2: rgba(11,42,91,.06);
+  --border-1: rgba(11,42,91,.16);
+}
+
+/* Apply tokens */
+body{color:var(--ink)}
+.mut{color:var(--ink-muted) !important}
+.card{background:var(--surface-1) !important}
+.uCard,.kpi,footer .statement{background:var(--surface-2) !important;border:1px solid var(--border-1) !important}
+
+/* Buttons: polished hierarchy + always readable */
+.btn, .pill, .seg button, .miniBtn, .cta{
+  border:1px solid var(--border-1) !important;
+  color:var(--ink) !important;
+  background:var(--surface-1) !important;
+}
+.btn.primary, .miniBtn.primary, .cta.primary{
+  background: linear-gradient(135deg, #0B2A5B, #1C4AA3) !important;
+  border-color: rgba(255,210,76,.60) !important;
+  color:#fff !important;
+  box-shadow: 0 10px 22px rgba(11,42,91,.22) !important;
+}
+.btn.primary:hover, .miniBtn.primary:hover, .cta.primary:hover{
+  filter: brightness(1.05);
+}
+/* Secondary remains crisp in light */
+body.light .btn, body.light .pill, body.light .seg button, body.light .miniBtn, body.light .cta{
+  background: rgba(255,255,255,.92) !important;
+}
+body.dark .btn, body.dark .pill, body.dark .seg button, body.dark .miniBtn, body.dark .cta{
+  background: rgba(255,255,255,.055) !important;
+}
+
+/* Segment active: clear contrast in both themes */
+.seg button.active, .seg button[aria-pressed="true"]{
+  background:#0B2A5B !important;
+  color:#fff !important;
+  border-color: rgba(255,210,76,.60) !important;
+  box-shadow: 0 10px 18px rgba(11,42,91,.16) !important;
+}
+
+/* Nav pill active highlight */
+.pill.active, .pill[aria-current="true"]{
+  background: rgba(255,210,76,.16) !important;
+  border-color: rgba(255,210,76,.44) !important;
+}
+
+/* Header compact mode should NOT hide Open status on mobile */
+body.hCompact .openChip{display:inline-flex !important}
+
+/* Open chip: always visible, compact, readable */
+.openChip{
+  display:inline-flex !important;
+  align-items:center;
+  gap:8px;
+  height:28px;
+  padding:0 10px;
+  font-weight:700;
+  white-space:nowrap;
+}
+@media(max-width:420px){
+  .lockup .arName{display:none}
+  .openChip{height:26px;padding:0 9px;font-size:11.5px}
+}
+
+/* Header divisions: clearer separation */
+.hUtility{background: var(--surface-0) !important}
+.hNavWrap{background: rgba(255,255,255,.03); border-bottom:1px solid var(--border-1) !important}
+body.light .hNavWrap{background: rgba(255,255,255,.96)}
+.hBrandWrap{background: rgba(255,255,255,.02); border-bottom:1px solid var(--border-1) !important}
+body.light .hBrandWrap{background: rgba(255,255,255,.96)}
+
+/* Make mobile controls denser but tidy */
+@media(max-width:560px){
+  .hUtility .hRow{padding:7px 10px !important}
+  .hNav{padding:7px 10px !important}
+  .hBrandRow{padding:7px 10px !important}
+  .utilControls{column-gap:8px !important; row-gap:6px !important}
+  .btn{height:32px !important; padding:0 9px !important; font-size:11.5px !important}
+  .seg button{height:32px !important; padding:0 10px !important; font-size:11.5px !important}
+  .pill{height:32px !important; padding:0 10px !important; font-size:11.5px !important}
+}
+
+/* Improve focus visibility */
+:focus-visible{outline:3px solid rgba(255,210,76,.70) !important; outline-offset:2px}
+
+
+/* ===== Language-only button labels (V48) ===== */
+body:not(.en) [data-en]{display:none !important}
+body.en [data-ar]{display:none !important}
+
+
+/* ===== Two rails compact layout (V48) ===== */
+.hNavWrap{
+  background: rgba(255,255,255,.03);
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+body.light .hNavWrap{background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(11,42,91,.12)}
+.hMenuWrap{
+  background: rgba(255,255,255,.02);
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+body.light .hMenuWrap{background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(11,42,91,.12)}
+
+.hNav, .hMenu{
+  max-width:1080px;
+  margin:0 auto;
+  padding: 8px 16px;
+}
+.hMenu{padding-top:0}
+
+.hMenu{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+@media(max-width:900px){
+  .navPills{
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:2px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .hMenu{
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:2px;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+
+.pill{
+  height:32px !important;
+  padding: 0 10px !important;
+  font-size:11.6px !important;
+  border-radius:999px !important;
+}
+
+
+/* ===== Brand Theme System (V49) ===== */
+:root{
+  --nb-blue-900:#0B2A5B;
+  --nb-blue-700:#143C82;
+  --nb-gold-600:#F5C21A;
+  --nb-gold-500:#FFD24C;
+  --nb-white:#FFFFFF;
+  --nb-black:#0B1220;
+}
+
+/* Dark mode */
+body:not(.light){
+  --bg0:#0B1220;
+  --bg1:#0F1A2D;
+  --text:#F7FAFF;
+  --muted:rgba(247,250,255,.78);
+
+  --surface:#121C2E;
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.14);
+  --shadow:0 12px 30px rgba(0,0,0,.38);
+
+  --accent:var(--nb-gold-500);
+  --accentSoft:rgba(255,210,76,.18);
+
+  --btnBg:rgba(255,255,255,.06);
+  --btnText:rgba(255,255,255,.92);
+  --btnBorder:rgba(255,255,255,.16);
+
+  --btnPrimaryBg:linear-gradient(135deg,var(--nb-blue-900),var(--nb-blue-700));
+  --btnPrimaryText:#fff;
+  --btnPrimaryBorder:rgba(255,210,76,.62);
+
+  --focus:rgba(255,210,76,.78);
+}
+
+/* Light mode */
+body.light{
+  --bg0:#F6F8FC;
+  --bg1:#FFFFFF;
+  --text:rgba(11,42,91,.96);
+  --muted:rgba(11,42,91,.72);
+
+  --surface:#FFFFFF;
+  --card:rgba(255,255,255,.96);
+  --card2:rgba(11,42,91,.05);
+  --border:rgba(11,42,91,.18);
+  --shadow:0 10px 20px rgba(0,0,0,.10);
+
+  --accent:var(--nb-blue-900);
+  --accentSoft:rgba(11,42,91,.08);
+
+  --btnBg:rgba(255,255,255,.98);
+  --btnText:rgba(11,42,91,.96);
+  --btnBorder:rgba(11,42,91,.20);
+
+  --btnPrimaryBg:linear-gradient(135deg,var(--nb-blue-900),#1C4AA3);
+  --btnPrimaryText:#fff;
+  --btnPrimaryBorder:rgba(245,194,26,.70);
+
+  --focus:rgba(245,194,26,.86);
+}
+
+/* Apply everywhere */
+body{
+  background: radial-gradient(900px 600px at 16% 10%, var(--bg1), var(--bg0)) !important;
+  color: var(--text) !important;
+}
+.mut{color:var(--muted) !important}
+
+/* Surfaces */
+.hUtility,.hNavWrap,.hMenuWrap{background:var(--card) !important}
+.card{background:var(--card) !important; border:1px solid var(--border) !important; box-shadow:var(--shadow)}
+.uCard,.kpi,footer .statement,.promise{background:var(--card2) !important; border:1px solid var(--border) !important}
+.hNavWrap,.hMenuWrap{border-bottom:1px solid var(--border) !important}
+
+/* Buttons (ALL) */
+.btn,.pill,.seg button,.miniBtn,.cta{
+  background:var(--btnBg) !important;
+  color:var(--btnText) !important;
+  border:1px solid var(--btnBorder) !important;
+}
+.btn.primary,.miniBtn.primary,.cta.primary{
+  background:var(--btnPrimaryBg) !important;
+  color:var(--btnPrimaryText) !important;
+  border-color:var(--btnPrimaryBorder) !important;
+  box-shadow:0 10px 22px rgba(11,42,91,.20) !important;
+}
+.seg button.active,.seg button[aria-pressed="true"]{
+  background:var(--nb-blue-900) !important;
+  color:#fff !important;
+  border-color:var(--btnPrimaryBorder) !important;
+}
+
+/* Active nav/pills */
+.pill.active,.pill[aria-current="true"]{
+  background:var(--accentSoft) !important;
+  border-color:rgba(245,194,26,.55) !important;
+}
+/* Hover/focus */
+.btn:hover,.pill:hover,.seg button:hover,.miniBtn:hover,.cta:hover{filter:brightness(1.04)}
+:focus-visible{outline:3px solid var(--focus) !important; outline-offset:2px}
+
+/* Open chip stays green ON and readable */
+.openChip{
+  background: rgba(0, 180, 90, 0.12) !important;
+  border: 1px solid rgba(0, 180, 90, 0.35) !important;
+  color: var(--text) !important;
+}
+.openChip .dot{background:#00C853 !important; box-shadow:0 0 8px rgba(0,200,83,.6)}
+
+
+/* ===== Reading Mode + PDF Print (V50) ===== */
+
+/* Reading mode: calmer layout for long reading */
+body.reading{
+  background: #FFFFFF !important;
+}
+body.reading .hUtility,
+body.reading .hNavWrap,
+body.reading .hMenuWrap{
+  position: sticky;
+  top:0;
+  background: rgba(255,255,255,.96) !important;
+}
+body.reading .card,
+body.reading .uCard,
+body.reading .kpi,
+body.reading .promise,
+body.reading footer .statement{
+  background: rgba(255,255,255,.98) !important;
+  border-color: rgba(11,42,91,.14) !important;
+  box-shadow: none !important;
+}
+body.reading{
+  color: rgba(11,42,91,.96) !important;
+}
+body.reading .mut{color: rgba(11,42,91,.72) !important;}
+body.reading .wrap{max-width: 900px;}
+body.reading .section{padding: 22px 0;}
+body.reading .lead{font-size: 15px;}
+body.reading p, body.reading li{line-height:1.95; font-size: 14.5px;}
+body.reading h1, body.reading h2{letter-spacing:.1px}
+body.reading .brandLine::after{display:none}
+
+/* Keep brand buttons readable in reading mode */
+body.reading .btn, body.reading .pill, body.reading .seg button, body.reading .miniBtn, body.reading .cta{
+  background: rgba(255,255,255,.98) !important;
+  color: rgba(11,42,91,.96) !important;
+  border: 1px solid rgba(11,42,91,.18) !important;
+}
+body.reading .btn.primary, body.reading .miniBtn.primary, body.reading .cta.primary{
+  background: linear-gradient(135deg, #0B2A5B, #1C4AA3) !important;
+  color:#fff !important;
+  border-color: rgba(245,194,26,.70) !important;
+}
+
+/* Print/PDF: clean A4 output */
+@media print{
+  /* remove background effects */
+  *{box-shadow:none !important; text-shadow:none !important;}
+  body{
+    background:#fff !important;
+    color:#000 !important;
+  }
+  /* hide controls and rails */
+  header, .floatBar, #toTop, .footerSpacer{display:none !important;}
+  .wrap{padding:0 !important; max-width: 100% !important;}
+  .card, .uCard, .kpi, .promise{border:1px solid #ddd !important; background:#fff !important;}
+  a{color:#000 !important; text-decoration:underline !important;}
+  /* page settings */
+  @page{size:A4; margin:14mm;}
+}
+
+
+/* ===== Controls: two rows, compact (V51) ===== */
+.utilControls{
+  display:flex;
+  flex-wrap:wrap !important;   /* allow exactly two rows */
+  align-items:center;
+  gap:8px 10px;                /* row-gap col-gap */
+  max-width: 560px;
+  overflow: visible !important;
+}
+
+/* Keep to two rows on common widths; if very narrow it will wrap to 3 rows */
+@media(min-width:420px){
+  .utilControls{max-height: calc(2 * 36px + 10px);}
+}
+
+.btn, .seg button{
+  height: 30px !important;
+  padding: 0 9px !important;
+  font-size: 11px !important;
+  gap: 6px !important;
+}
+
+.seg{border-radius:999px}
+.seg button{padding:0 10px !important}
+
+/* Truncate labels inside control buttons only */
+.utilControls .btn span[data-ar], .utilControls .btn span[data-en],
+.utilControls .seg button span[data-ar], .utilControls .seg button span[data-en]{
+  display:inline-block;
+  max-width: 9ch;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Make icons slightly smaller */
+.btn .ico{font-size:12px !important; width:16px; height:16px}
+
+/* Logical order spacing: keep language + share/copy + reading/pdf then theme/layout */
+.utilControls .seg{order:1}
+.utilControls .seg[aria-label="Share & Copy"]{order:2}
+.utilControls .seg[aria-label="Reading & PDF"]{order:3}
+#btnTheme{order:4}
+.utilControls .seg[aria-label="Layout"]{order:5}
+
+/* On small phones, hide label for some buttons to prevent overflow */
+@media(max-width:380px){
+  .utilControls .seg[aria-label="Layout"] button span{display:none !important}
+  .utilControls .seg[aria-label="Reading & PDF"] button span{display:none !important}
+  #btnTheme span{display:none !important}
+  .btn, .seg button{padding:0 8px !important}
+}
+
+
+/* ===== Controls order + 2-row layout (V52) ===== */
+.utilControls{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center;
+  gap:8px 10px !important;
+  max-width: 560px;
+}
+
+/* compact sizing */
+.btn, .seg button{
+  height: 30px !important;
+  padding: 0 9px !important;
+  font-size: 11px !important;
+  gap: 6px !important;
+}
+.utilControls .seg button span,
+.utilControls .btn span{
+  max-width: 10ch;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Force requested order */
+.utilControls .seg[aria-label="Share & Copy"]{order:1}
+.utilControls .seg[aria-label="Layout"]{order:2}
+
+/* second row */
+#btnTheme{order:3}
+.utilControls .seg[aria-label="Language"]{order:4}
+.utilControls .seg[aria-label="Reading & PDF"]{order:5}
+
+/* Make row breaking deterministic on mobile: after Layout toggle, break line */
+.utilControls::after{content:""; flex-basis:100%; height:0; order:2.5;} /* forces new row after order 2 */
+
+/* Keep buttons readable on small screens */
+@media(max-width:380px){
+  .btn, .seg button{height: 29px !important; padding:0 8px !important; font-size:10.8px !important}
+  .utilControls .seg[aria-label="Reading & PDF"] button span{display:none !important} /* icons only */
+  .utilControls .seg[aria-label="Layout"] button span{display:none !important}       /* icons only */
+  #btnTheme span{display:none !important}
+}
+
+
+/* ===== Deterministic 2 rows (V53) ===== */
+
+/* Base sizing */
+.btn, .seg button{
+  height: 30px !important;
+  padding: 0 9px !important;
+  font-size: 11px !important;
+  gap: 6px !important;
+}
+
+/* Container */
+.utilControls{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center;
+  gap:8px 10px !important;
+  max-width: 560px;
+}
+
+/* Requested row 1 */
+.utilControls .seg[aria-label="Share & Copy"]{order:1}
+.utilControls .seg[aria-label="Layout"]{order:2}
+
+/* Force break after Layout */
+.utilControls .seg[aria-label="Layout"]::after{
+  content:"";
+  flex-basis:100%;
+  height:0;
+  order:2.5;
+}
+
+/* Requested row 2 */
+#btnTheme{order:3}
+.utilControls .seg[aria-label="Language"]{order:4}
+.utilControls .seg[aria-label="Reading & PDF"]{order:5}
+
+/* Keep labels inside */
+.utilControls .seg button span,
+.utilControls .btn span{
+  display:inline-block;
+  max-width: 10ch;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Mobile: tighten a bit more */
+@media(max-width:420px){
+  .btn, .seg button{height: 29px !important; padding:0 8px !important; font-size:10.8px !important}
+  .utilControls{gap:7px 8px !important}
+}
+
+/* Very small screens: hide labels only for layout + reading/pdf if needed */
+@media(max-width:360px){
+  .utilControls .seg[aria-label="Layout"] button span{display:none !important}
+  .utilControls .seg[aria-label="Reading & PDF"] button span{display:none !important}
+  #btnTheme span{display:none !important}
+  .seg button{padding:0 9px !important}
+  .btn{padding:0 8px !important}
+}
+
+
+/* Row 2 compact alignment */
+#btnTheme{flex:0 0 auto}
+.utilControls .seg[aria-label="Language"]{flex:0 0 auto}
+.utilControls .seg[aria-label="Reading & PDF"]{flex:0 0 auto}
+
+
+/* ===== Controls Layout Update (V54) ===== */
+/* Row 1: Layout only */
+.utilControls .seg[aria-label="Layout"]{order:1}
+.utilControls .seg[aria-label="Layout"]::after{
+  content:"";
+  flex-basis:100%;
+  height:0;
+  order:1.5;
+}
+
+/* Row 2: Theme, Language, Reading/PDF, Share/Copy (Share/Copy adjacent to Reading/PDF) */
+#btnTheme{order:2}
+.utilControls .seg[aria-label="Language"]{order:3}
+.utilControls .seg[aria-label="Reading & PDF"]{order:4}
+.utilControls .seg[aria-label="Share & Copy"]{order:5}
+
+/* Remove any previous forced break after Layout from older rules by overriding: */
+.utilControls::after{content:none !important;}
+
+
+/* ===== Open status always visible (V55) ===== */
+.openChip{display:inline-flex !important}
+@media(max-width:560px){
+  .openChip{display:inline-flex !important}
+}
+
+
+/* ===== Divisions + Structure (V55) ===== */
+.wrap{max-width:1100px;margin:0 auto}
+.section{padding:26px 0}
+@media(max-width:680px){.section{padding:20px 0}}
+
+/* Strong section header separation */
+.sHead{margin:0 0 14px 0}
+.sHead::after{
+  content:"";
+  display:block;
+  height:1px;
+  margin-top:10px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  opacity:.9;
+}
+
+/* Card rhythm */
+.card{position:relative;overflow:hidden}
+.card + .card{margin-top:14px}
+.section .card{margin-top:12px}
+.section .card:first-of-type{margin-top:0}
+
+/* Subtle brand glow (no extra colors, uses existing theme tokens) */
+.card::before{
+  content:"";
+  position:absolute;inset:-1px;
+  background:
+    radial-gradient(420px 220px at 18% 12%, rgba(255,210,76,.10), transparent 60%),
+    radial-gradient(520px 260px at 84% 20%, rgba(20,60,130,.12), transparent 62%);
+  pointer-events:none;
+  opacity:.9;
+}
+body.light .card::before{
+  background:
+    radial-gradient(420px 220px at 18% 12%, rgba(245,194,26,.10), transparent 60%),
+    radial-gradient(520px 260px at 84% 20%, rgba(11,42,91,.08), transparent 62%);
+}
+
+/* Make inner content sit above glow */
+.card > *{position:relative;z-index:1}
+
+/* Grid spacing */
+.uWrap{padding:16px}
+@media(max-width:560px){.uWrap{padding:14px}}
+.uGrid{gap:12px}
+.kpiRow{gap:12px}
+@media(max-width:560px){
+  .uGrid{gap:10px}
+  .kpiRow{gap:10px}
+}
+
+/* Microcopy readability */
+p, li{line-height:1.75}
+.lead{line-height:1.75}
+
+
+/* ===== Buttons Polish (V55) ===== */
+.btn,.pill,.seg button,.miniBtn,.cta{
+  border-radius:999px !important;
+  font-weight:800 !important;
+  letter-spacing:.15px;
+}
+
+/* Keep tap targets consistent */
+.btn,.seg button,.pill,.miniBtn{
+  min-height:32px;
+}
+@media(min-width:980px){
+  .btn,.seg button,.pill,.miniBtn{min-height:34px}
+}
+
+/* Better contrast on text inside pill/btn */
+.btn span, .pill span, .seg button span, .miniBtn span{
+  line-height:1;
+}
+
+/* Refined hover/active */
+.btn:hover,.pill:hover,.seg button:hover,.miniBtn:hover,.cta:hover{
+  filter:brightness(1.04);
+}
+.btn:active,.pill:active,.seg button:active,.miniBtn:active,.cta:active{
+  transform:translateY(1px) scale(.99);
+}
+
+/* Primary glow uses gold */
+.btn.primary,.miniBtn.primary,.cta.primary{
+  box-shadow: 0 12px 24px rgba(11,42,91,.22) !important;
+}
+body.light .btn.primary, body.light .miniBtn.primary, body.light .cta.primary{
+  box-shadow: 0 10px 20px rgba(11,42,91,.18) !important;
+}
+
+
+/* ===== Theme Lock (V55) ===== */
+body{
+  color: var(--text) !important;
+}
+.mut{color: var(--muted) !important}
+
+/* Force all surfaces to follow tokens */
+.hUtility,.hNavWrap,.hMenuWrap,footer{background: var(--card) !important}
+.card{background: var(--card) !important; border-color: var(--border) !important}
+.uCard,.kpi,.promise,footer .statement{background: var(--card2) !important; border-color: var(--border) !important}
+
+/* Force ALL buttons to follow tokens */
+.btn,.pill,.seg button,.miniBtn,.cta{
+  background: var(--btnBg) !important;
+  color: var(--btnText) !important;
+  border-color: var(--btnBorder) !important;
+}
+.btn.primary,.miniBtn.primary,.cta.primary{
+  background: var(--btnPrimaryBg) !important;
+  color: var(--btnPrimaryText) !important;
+  border-color: var(--btnPrimaryBorder) !important;
+}
+.seg button.active,.seg button[aria-pressed="true"]{
+  background: var(--nb-blue-900) !important;
+  color:#fff !important;
+  border-color: var(--btnPrimaryBorder) !important;
+}
+.pill.active,.pill[aria-current="true"]{
+  background: var(--accentSoft) !important;
+  border-color: rgba(245,194,26,.55) !important;
+}
+:focus-visible{outline:3px solid var(--focus) !important; outline-offset:2px}
+
+
+/* ===== Professional Footer (V56) ===== */
+.npFooter{background: var(--card); border-top: 2px solid rgba(245,194,26,.55);}
+.npFooter .fWrap{max-width:1100px;margin:0 auto;padding:18px 16px;}
+.npFooter .fGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;}
+@media(max-width:980px){.npFooter .fGrid{grid-template-columns:1fr;}}
+.npFooter .fCard{background: var(--card2); border:1px solid var(--border); border-radius:18px; padding:14px;}
+.npFooter .fTitle{font-weight:1600;margin:0 0 8px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.npFooter .fText{margin:0;color:var(--muted);font-weight:950;line-height:1.75;}
+.npFooter .fLinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+.npFooter .fLinks a{padding:10px 12px;border-radius:999px;border:1px solid var(--btnBorder);background:var(--btnBg);color:var(--btnText);text-decoration:none;font-weight:1200;}
+.npFooter .statementBox{margin-top:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--border);}
+.npFooter .legalRow{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--muted);font-weight:950;}
+.npFooter .legalRow a{color:var(--btnText);text-decoration:none;border-bottom:1px dashed rgba(245,194,26,.6);}
+.footerSpacer{height: 140px;}
+
+
+/* ===== Content Deduplication tidy (V58) ===== */
+#follow .miniRow a:empty{display:none !important}
+
+
+/* ===== Footer Follow Merge (V59) ===== */
+.npFooter #footer-follow{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+.npFooter #footer-follow a{
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid var(--btnBorder);
+  background:var(--btnBg);
+  color:var(--btnText);
+  text-decoration:none;
+  font-weight:1200;
+}
+
+
+/* ===== Tables readability (V60) ===== */
+table th{font-weight:1400;color:var(--text)}
+table td{color:var(--text)}
+
+</style>
+
+  <meta name="description" content="Nour Pharmacies™ | صيدليات نور — responsible pharmacy care with official pricing, licensed pharmacists only, 24/7 service, and after-dispensing follow-up.">
+  <meta property="og:title" content="Nour Pharmacies™ | صيدليات نور">
+  <meta property="og:description" content="Official pricing. Licensed pharmacists only. 24/7 service. Order via WhatsApp or call.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://Nour-Pharmacies.com">
+  <meta property="og:image" content="logo.png">
+  <meta name="theme-color" content="#0B2A5B">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "Nour Pharmacies™ | صيدليات نور",
+    "url": "https://Nour-Pharmacies.com",
+    "telephone": "+20 102 123 5484",
+    "image": "logo.png",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "sameAs": [
+      "https://www.facebook.com/Nourpharmacies4U",
+      "https://www.instagram.com/nourpharmacies4u",
+      "https://www.tiktok.com/@nourpharmacies4u",
+      "https://x.com/nourpharmacies4u",
+      "https://www.linkedin.com/company/nourpharmacies4u"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "EG",
+      "addressRegion": "Damietta",
+      "addressLocality": "New Damietta",
+      "streetAddress": "Mid of El-Morour St., in front of Oro Cafe, beside El-Afaf Real Estate Investment"
+    }
+  }
+  </script>
+
+
 </head>
 
 <body>
-  <!-- =========================
-       CONFIG (Edit here only)
-  ========================== -->
   <script>
     const CONFIG = {
       brand_ar: "صيدليات نور",
       brand_en: "Nour Pharmacies",
-
-      tagline_ar: "خدمة 24 ساعة — أوردر مكالمة أو واتساب يوصلك بديلفري سريع",
+      slogan_ar: "Care Today★Healthier Tomorrow",
+      slogan_en: "Care Today★Healthier Tomorrow",
+      tagline_ar: "خدمة 24/7 — طلب واتساب أو مكالمة، ودليفري سريع",
       tagline_en: "Open 24/7 — Order by call or WhatsApp with fast delivery",
 
-      // WhatsApp must be international (Egypt): 2010....
-      whatsapp: "201021235484",
-      phone_main: "01021235484",
-      phone_alt:  "01021235484",
+      /* Compact digits only */
+      phone_mobile: "01021235484",
+      phone_landline: "0572062893",
 
-      // Put logo file in repo at: assets/logo.png
-      logo_src: "assets/logo.png",
+      /* WhatsApp */
+      whatsapp_sales_intl: "201021235484",    // +20 1021235484
+      whatsapp_consult_intl: "200572062893",  // +20 0572062893 (as provided)
+
+      address_ar: "دمياط الجديدة - الحي الرابع - منتصف شارع المرور - أمام من كافيه أورو بجوار العفاف للإستثمار العقاري",
+      address_en: "New Damietta — District 4 — Mid El-Morour St. — in front of Oro Cafe, next to Al-Afaf Real Estate Investment",
 
       website_url: "https://nour-pharmacies.com",
       map_url: "https://maps.app.goo.gl/6PWSgvS4H5StcWGS7",
+      reviews_url: "https://www.facebook.com/Nourpharmacies4U/reviews",
 
-      // Unified handle for social platforms
-      social_handle: "Nourpharmacies4u",
+      handle: "nourpharmacies4u",
+      handle_display: "@nourpharmacies4u",
 
-      hours_ar: "مفتوح 24 ساعة يوميًا",
-      hours_en: "Open 24 hours daily",
+      logo_src: "assets/logo.png",
 
-      wa_text_ar: "عايز أعمل أوردر من صيدليات نور",
-      wa_text_en: "I'd like to place an order from Nour Pharmacies"
+      /* Required classic CTA message */
+      wa_sales_message_ar: "انا عايز اطلب أوردر من صيدليات نور ي دكتور",
+      wa_sales_message_en: "I want to place an order from Nour Pharmacies, doctor.",
+
+      /* Consult message */
+      wa_consult_message_ar: "عايز استشارة دوائية من صيدليات نور (ما بعد الصرف)",
+      wa_consult_message_en: "I need a medication consultation (after-dispensing)."
     };
   </script>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <div class="wrap">
-    <div class="topbar">
-      <div class="chip" aria-label="Status">
-        <span class="dot"></span>
-        <small data-ar>مفتوح الآن</small>
-        <small data-en>Open Now</small>
-        <b data-ar>خدمة 24 ساعة</b>
-        <b data-en>24/7 Service</b>
+  
+<header>
+  <!-- Utility controls (separate) -->
+  <div class="hUtility">
+    <div class="hRow">
+      <div class="brand">
+        <div class="logo" aria-label="Logo">
+          <img id="hLogo" alt="Nour Pharmacies Logo">
+          <div class="fallbackMark" id="fallbackMark">N</div>
+        </div>
+        <div class="bText lockup">
+          <div class="enName" id="hEn"></div>
+          <div class="arName" id="hAr"></div>
+          <div class="bSub" id="hSub"></div>
+          <div class="brandLine" aria-hidden="true"></div>
+        </div>
+      
+        <div class="openChip" aria-label="Open now">
+          <span class="dot"></span>
+          <span data-ar>مفتوح الآن</span><span data-en>Open now</span>
+          <span>•</span>
+          <b data-ar>24 ساعة</b><b data-en>24/7</b>
+        </div>
       </div>
 
-      <!-- Premium Toggles -->
-      <div class="toggles" role="group" aria-label="Toggles">
-        <button class="btnToggle" id="btnDarkLight" type="button" aria-pressed="false" title="Dark / Light">
-          <span class="icon" id="modeIcon">🌙</span>
-          <span data-ar>الوضع</span><span data-en>Mode</span>
-          <span class="sr-only">Toggle dark/light</span>
-        </button>
+      <div class="utilRight">
+        
 
-        <button class="btnToggle" id="btnAr" type="button" aria-pressed="true" title="Arabic">
-          <span class="icon">AR</span><span>AR</span>
-        </button>
-        <button class="btnToggle" id="btnEn" type="button" aria-pressed="false" title="English">
-          <span class="icon">EN</span><span>EN</span>
-        </button>
+        <!-- Page controls (separate from other buttons) -->
+        <div class="utilControls">
+          <div class="seg" role="group" aria-label="Language">
+            <button id="btnAr" type="button">AR</button>
+            <button id="btnEn" type="button">EN</button>
+          </div>
 
-        <button class="btnToggle" id="btnCopyLink" type="button" title="Copy Page Link">
-          <span class="icon">⧉</span>
-          <span data-ar>نسخ الرابط</span><span data-en>Copy Link</span>
-        </button>
+          <div class="seg" aria-label="Share & Copy">
+            <button id="btnCopyPage" type="button"><span class="ico">⧉</span><span data-ar>نسخ الرابط</span><span data-en>Copy link</span></button>
+            <button id="btnSharePage" type="button"><span class="ico">↗</span><span data-ar>مشاركة</span><span data-en>Share</span></button>
+          </div>
 
-        <button class="btnToggle" id="btnCopyNumber" type="button" title="Copy Phone Number">
-          <span class="icon">☎</span>
-          <span data-ar>نسخ الرقم</span><span data-en>Copy Number</span>
-        </button>
+          <div class="seg" aria-label="Reading & PDF">
+            <button id="btnReading" type="button"><span class="ico">📰</span><span data-ar>وضع القراءة</span><span data-en>Reading</span></button>
+            <button id="btnPDF" type="button"><span class="ico">🖨</span><span data-ar>تحميل PDF</span><span data-en>Download PDF</span></button>
+          </div>
 
-        <button class="btnToggle" id="btnCopyWhatsApp" type="button" title="Copy WhatsApp Link">
-          <span class="icon">💬</span>
-          <span data-ar>نسخ واتساب</span><span data-en>Copy WhatsApp</span>
-        </button>
 
-        <button class="btnToggle" id="btnShare" type="button" title="Share">
-          <span class="icon">⤴</span>
-          <span data-ar>مشاركة</span><span data-en>Share</span>
-        </button>
+
+          <button class="btn" id="btnTheme" type="button">
+            <span class="ico" id="themeIco">🌙</span>
+            <span data-ar>الوضع</span><span data-en>Mode</span>
+          </button>
+
+          <div class="seg" role="group" aria-label="Layout">
+            <button id="btnLayoutAuto" type="button"><span class="ico">A</span><span data-ar>تلقائي</span><span data-en>Auto</span></button>
+            <button id="btnLayoutMobile" type="button"><span class="ico">M</span><span data-ar>موبايل</span><span data-en>Mobile</span></button>
+            <button id="btnLayoutDesktop" type="button"><span class="ico">D</span><span data-ar>ديسكتوب</span><span data-en>Desktop</span></button>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <section class="hero">
-      <!-- Left: Profile + CTAs -->
-      <div class="card">
-        <div class="profile">
-          <div class="brandRow">
-            <div class="logoBox">
-              <div class="logo" aria-hidden="true">
-                <img id="brandLogo" alt="Nour Pharmacies Logo">
+  <!-- Navigation (sections only) -->
+  
+  <div class="hNavWrap" role="navigation" aria-label="Primary Navigation">
+    <div class="hNav">
+      <div class="navPills">
+        <a class="pill" href="#home" id="navHome">🏠 <span data-ar>الرئيسية</span><span data-en>Home</span></a>
+        <a class="pill" href="#buy" id="navBuy">🛒 <span data-ar>كيف تشتري منا</span><span data-en>How to purchase</span></a>
+        <a class="pill" href="#products" id="navProducts">🧴 <span data-ar>منتجاتنا</span><span data-en>Our Products</span></a>
+        <a class="pill" href="#reviews" id="navReviewsSec">⭐ <span data-ar>تقييماتنا</span><span data-en>Our reviews</span></a>
+        <a class="pill" href="#partners" id="navPartners">🤝 <span data-ar>شركاؤنا</span><span data-en>Our Partners</span></a>
+        <a class="pill" href="#footer-follow" id="navFollow">📣 <span data-ar>تابعنا</span><span data-en>How to follow us</span></a>
+        <a class="pill" href="#trust" id="navTrust">🛡️ <span data-ar>لماذا نثق بنا</span><span data-en>Why trust us</span></a>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Popup Menus (V47) -->
+  
+  <div class="hMenuWrap" role="navigation" aria-label="Popup Menus">
+    <div class="hMenu">
+      <button class="pill" id="menuAbout" type="button">👤 <span data-ar>من نحن</span><span data-en>About Us</span></button>
+      <button class="pill" id="menuIdentity" type="button">🧭 <span data-ar>هويتنا</span><span data-en>Our Identity</span></button>
+      <button class="pill" id="menuStory" type="button">📖 <span data-ar>قصتنا</span><span data-en>Our story</span></button>
+      <button class="pill" id="menuAdv" type="button">🏆 <span data-ar>ميزتنا التنافسية</span><span data-en>Our Competitive Advantage</span></button>
+    </div>
+  </div>
+
+
+</header>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main class="wrap">
+    <section class="section" id="home">
+      <div class="grid2">
+        <div class="card heroCard">
+          <div class="hero">
+            <div class="heroTop">
+              <div class="logoBig"><img id="heroLogo" alt="Nour Pharmacies Logo"></div>
+              <div class="tWrap">
+                <div class="heroBrand">
+                <div class="heroEn" id="heroEn"></div>
+                <div class="heroAr" id="heroAr"></div>
+              </div>
+              <p class="lead" id="heroLead"></p>
+
+              <div class="microNote" style="margin-top:10px">
+                <span data-ar>صيدلية مصرية | تأسست منذ 2025 | متخصصة في الرعاية الدوائية وتوفير حلول صحية متكاملة بأعلى جودة وأفضل سعر.</span>
+                <span data-en>Egyptian pharmacy | Founded 2025 | Specialized in pharmaceutical care and integrated health solutions with high quality and best value.</span>
               </div>
 
-              <div class="titles">
-                <h1 id="brandTitle"></h1>
-                <p id="tagline"></p>
+              </div>
+            </div>
+
+            <div class="badgeRow">
+              <div class="badge">🕒 <span data-ar>خدمة 24/7</span><span data-en>24/7 service</span></div>
+              <div class="badge">💬 <span data-ar>واتساب رسمي للطلبات</span><span data-en>Official order WhatsApp</span></div>
+              <div class="badge">⚡ <span data-ar>دليفري سريع</span><span data-en>Fast delivery</span></div>
+            </div>
+          </div>
+
+          <div class="ctaRow">
+            <a class="cta primary" id="ctaWAOld" target="_blank" rel="noopener">
+              <div class="ctaLeft">
+                <div class="ctaIcon">💬</div>
+                <div class="ctaText">
+                  <div class="ctaTitle" data-ar>واتساب صيدليات نور</div>
+                  <div class="ctaTitle" data-en>Nour Pharmacies WhatsApp</div>
+                  <div class="ctaSub" data-ar>رسالة جاهزة للطلب</div>
+                  <div class="ctaSub" data-en>Pre-filled order message</div>
+                </div>
+              </div>
+              <div>↗</div>
+            </a>
+
+            <a class="cta primary" id="ctaCall" target="_blank" rel="noopener">
+              <div class="ctaLeft">
+                <div class="ctaIcon">📞</div>
+                <div class="ctaText">
+                  <div class="ctaTitle" data-ar>اتصال سريع للطلبات</div>
+                  <div class="ctaTitle" data-en>Quick call for orders</div>
+                  <div class="ctaSub" id="subPhones"></div>
+                </div>
+              </div>
+              <div>↗</div>
+            </a>
+
+            <a class="cta secondary" id="ctaSite" target="_blank" rel="noopener">
+              <div class="ctaLeft">
+                <div class="ctaIcon">🌐</div>
+                <div class="ctaText">
+                  <div class="ctaTitle" data-ar>الموقع الرسمي</div>
+                  <div class="ctaTitle" data-en>Official website</div>
+                  <div class="ctaSub" id="subSite"></div>
+                </div>
+              </div>
+              <div>↗</div>
+            </a>
+</div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="uWrap">
+              <div class="uCard" style="grid-column:1/-1">
+                <div class="uTop">
+                  <span class="tag" data-ar>ميثاق الخدمة</span><span class="tag" data-en>Service charter</span>
+                  <span class="val" data-ar>3 قواعد لا نتنازل عنها</span><span class="val" data-en>3 non‑negotiables</span>
+                </div>
+                <div class="kpiRow" style="margin-top:10px">
+                  <div class="kpi">
+                    <b data-ar>أمان قبل البيع</b><b data-en>Safety before selling</b>
+                    <p data-ar>نراجع الاستخدام ونوضح التحذيرات المهمة قبل التسليم.</p>
+                    <p data-en>We check safe use and highlight key warnings before handover.</p>
+                  </div>
+                  <div class="kpi">
+                    <b data-ar>سعر رسمي</b><b data-en>Official pricing</b>
+                    <p data-ar>لا رفع على النواقص — لا سوق سوداء.</p>
+                    <p data-en>No shortage gouging. No black-market practices.</p>
+                  </div>
+                  <div class="kpi">
+                    <b data-ar>متابعة بعد الصرف</b><b data-en>After‑dispensing follow‑up</b>
+                    <p data-ar>إرشاد دوائي ومراجعة الالتزام عند الحاجة.</p>
+                    <p data-en>Pharmacist guidance and adherence check when needed.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="badges">
-            <div class="badge">⚡ <span data-ar>دليفري سريع</span><span data-en>Fast delivery</span></div>
-            <div class="badge">💬 <span data-ar>واتساب مباشر</span><span data-en>Direct WhatsApp</span></div>
-            <div class="badge">🕒 <span data-ar>متاح 24/7</span><span data-en>Open 24/7</span></div>
+
+          <div class="scrollHintWrap">
+            <a class="scrollDown" href="#buy" aria-label="Scroll down">↓</a>
           </div>
         </div>
 
-        <div class="ctaGrid">
-          <!-- Primary -->
-          <a class="cta" id="ctaWhatsApp" target="_blank" rel="noopener">
-            <div class="ctaLeft">
-              <div class="ico">💬</div>
-              <div class="ctaText">
-                <div class="ctaTitle" data-ar>اطلب على واتساب</div>
-                <div class="ctaTitle" data-en>Order on WhatsApp</div>
-                <div class="ctaSub" data-ar>رد سريع + تأكيد أوردر</div>
-                <div class="ctaSub" data-en>Fast reply + order confirmation</div>
+        <aside class="card alt">
+          <div class="side">
+            <div class="panel">
+              <h3><span data-ar>العنوان</span><span data-en>Address</span><span>📍</span></h3>
+              <div class="kv">
+                <div class="kvRow">
+                  <div>
+                    <b data-ar>فرعنا الوحيد حالياً</b><b data-en>Current single branch</b>
+                    <span id="addrAr" data-ar></span>
+                    <span id="addrEn" data-en></span>
+                  </div>
+                  <div>★</div>
+                </div>
+              </div>
+              <div class="miniRow" style="margin-top:10px">
+                <a class="miniBtn primary" id="miniMap" target="_blank" rel="noopener">📍 <span data-ar>فتح الخريطة</span><span data-en>Open map</span></a>
+                <button class="miniBtn" id="copyAddress" type="button">⧉ <span data-ar>نسخ العنوان</span><span data-en>Copy address</span></button>
               </div>
             </div>
-            <div>↗</div>
-          </a>
 
-          <a class="cta" id="ctaCall" target="_blank" rel="noopener">
-            <div class="ctaLeft">
-              <div class="ico">📞</div>
-              <div class="ctaText">
-                <div class="ctaTitle" data-ar>اتصل الآن</div>
-                <div class="ctaTitle" data-en>Call now</div>
-                <div class="ctaSub" id="callSub"></div>
+            <div class="panel">
+              <h3><span data-ar>مبادئ الخدمة</span><span data-en>Service principles</span><span>★</span></h3>
+              <div class="kv">
+                <div class="kvRow">
+                  <div>
+                    <b data-ar>تسعير شفاف</b><b data-en>Transparent pricing</b>
+                    <span data-ar>السعر القديم بالسعر القديم، والسعر الجديد بالسعر الجديد.</span>
+                    <span data-en>Old price stays old; new price stays new.</span>
+                  </div>
+                  <div>🧾</div>
+                </div>
+                <div class="kvRow">
+                  <div>
+                    <b data-ar>بدائل/مثائل بمسؤولية</b><b data-en>Responsible substitution</b>
+                    <span data-ar>نفهم الفروقات ونختار المناسب علاجيًا حسب حالة المريض.</span>
+                    <span data-en>We select clinically appropriate alternatives based on the patient’s situation.</span>
+                  </div>
+                  <div>⚕️</div>
+                </div>
+                <div class="kvRow">
+                  <div>
+                    <b data-ar>متابعة بعد الصرف</b><b data-en>After-dispensing follow-up</b>
+                    <span data-ar>قناة مخصصة للاستشارات والإرشادات بعد الصرف.</span>
+                    <span data-en>Dedicated channel for guidance after dispensing.</span>
+                  </div>
+                  <div>💬</div>
+                </div>
               </div>
             </div>
-            <div>↗</div>
-          </a>
 
-          <!-- Secondary -->
-          <a class="cta secondary" id="ctaSite" target="_blank" rel="noopener">
-            <div class="ctaLeft">
-              <div class="ico">🌐</div>
-              <div class="ctaText">
-                <div class="ctaTitle" data-ar>الموقع الرسمي</div>
-                <div class="ctaTitle" data-en>Official Website</div>
-                <div class="ctaSub" id="siteSub"></div>
-              </div>
-            </div>
-            <div>↗</div>
-          </a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-          <a class="cta secondary" id="ctaMap" target="_blank" rel="noopener">
-            <div class="ctaLeft">
-              <div class="ico">📍</div>
-              <div class="ctaText">
-                <div class="ctaTitle" data-ar>موقعنا على الخريطة</div>
-                <div class="ctaTitle" data-en>Find us on Maps</div>
-                <div class="ctaSub" data-ar>افتح Google Maps</div>
-                <div class="ctaSub" data-en>Open Google Maps</div>
+    <section class="section" id="buy">
+      <div class="sHead">
+        <h2 class="sTitle">🛒 <span data-ar>كيف تشتري منا</span><span data-en>How to purchase</span></h2>
+        <p class="sHint" data-ar>الطريقة الأسرع: واتساب الطلبات → تأكيد التوفر والسعر → استلام/دليفري.</p>
+        <p class="sHint" data-en>Fastest: Sales WhatsApp → confirm availability/price → pickup/delivery.</p>
+        <p class="sHint" data-ar>اطلب بسرعة: واتساب → تأكيد → استلام/دليفري.</p>
+        <p class="sHint" data-en>Fast flow: WhatsApp → confirm → pickup/delivery.</p>
+      </div>
+
+      <div class="card">
+        <div class="uWrap">
+          <div class="kpiRow">
+            <div class="kpi">
+              <b data-ar>مسار الطلب</b><b data-en>Order flow</b>
+              <p data-ar>واتساب الطلبات → تأكيد التوفر/السعر → استلام أو دليفري.</p>
+              <p data-en>Sales WhatsApp → confirm availability/price → pickup or delivery.</p>
+            </div>
+            <div class="kpi">
+              <b data-ar>قناتان واضحتان</b><b data-en>Two clear channels</b>
+              <p data-ar>طلبات ومبيعات منفصلة عن الاستشارات والمتابعة لتقليل الأخطاء.</p>
+              <p data-en>Orders are separated from consultations to reduce errors.</p>
+            </div>
+            <div class="kpi">
+              <b data-ar>وعد السعر</b><b data-en>Pricing promise</b>
+              <p data-ar>سعر رسمي بدون رفع على النواقص — لا سوق سوداء.</p>
+              <p data-en>Official pricing with zero shortage gouging.</p>
+            </div>
+          </div>
+
+          <div class="uGrid">
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>الأسرع</span><span class="tag" data-en>Fastest</span>
+                <span class="val" data-ar>واتساب صيدليات نور</span><span class="val" data-en>WhatsApp (Orders)</span>
+              </div>
+              <p class="mut" data-ar>القناة الرسمية لطلبات الشراء (صرف/مبيعات). تفتح رسالة جاهزة للطلب.</p>
+              <p class="mut" data-en>Official purchase channel. Opens a pre-filled order message.</p>
+              <div class="miniRow">
+                <a class="miniBtn primary" id="buyWA" target="_blank" rel="noopener">💬 <span data-ar>فتح واتساب</span><span data-en>Open WhatsApp</span></a>
+                <button class="miniBtn" id="copyWALink" type="button">⧉ <span data-ar>نسخ رابط واتساب</span><span data-en>Copy WA link</span></button>
+              </div>
+              <p class="mut"><b data-ar>الرقم:</b><b data-en>Number:</b> <span id="valWASales"></span></p>
+            </div>
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>بديل سريع</span><span class="tag" data-en>Quick option</span>
+                <span class="val" data-ar>اتصال للطلبات</span><span class="val" data-en>Call</span>
+              </div>
+              <p class="mut" data-ar>اتصال سريع لتأكيد التوفر والبدائل وتحديد الاستلام/الدليفري.</p>
+              <p class="mut" data-en>Quick call to confirm availability, alternatives, and delivery/pickup.</p>
+              <div class="miniRow">
+                <a class="miniBtn primary" id="callMobile" target="_blank" rel="noopener">☎ <span data-ar>اتصال</span><span data-en>Call</span></a>
+                <button class="miniBtn" id="copyMobile" type="button">⧉ <span data-ar>نسخ الرقم</span><span data-en>Copy number</span></button>
+              </div>
+              <p class="mut"><b data-ar>رقم الهاتف:</b><b data-en>Phone:</b> <span id="valMobile"></span></p>
+            </div>
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>معلومات</span><span class="tag" data-en>Info</span>
+                <span class="val" data-ar>الموقع الإلكتروني</span><span class="val" data-en>Website</span>
+              </div>
+              <p class="mut" data-ar>رابط الموقع الرسمي لخدمات صيدليات نور وروابط التواصل.</p>
+              <p class="mut" data-en>Official website with services and contact links.</p>
+              <div class="miniRow">
+                <a class="miniBtn primary" id="openSite" target="_blank" rel="noopener">🌐 <span data-ar>فتح الموقع</span><span data-en>Open website</span></a>
+                <button class="miniBtn" id="copySite" type="button">⧉ <span data-ar>نسخ الرابط</span><span data-en>Copy link</span></button>
+              </div>
+              <p class="mut"><b data-ar>الموقع:</b><b data-en>Site:</b> <span id="valSite"></span></p>
+            </div>
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>زيارة</span><span class="tag" data-en>Visit</span>
+                <span class="val" data-ar>الوصول للفرع</span><span class="val" data-en>Maps</span>
+              </div>
+              <p class="mut" data-ar>فتح الخريطة للوصول مباشرة للفرع.</p>
+              <p class="mut" data-en>Open the map for direct navigation.</p>
+              <div class="miniRow">
+                <a class="miniBtn primary" id="openMap" target="_blank" rel="noopener">📍 <span data-ar>فتح الخريطة</span><span data-en>Open map</span></a>
+                <button class="miniBtn" id="copyMap" type="button">⧉ <span data-ar>نسخ رابط الخريطة</span><span data-en>Copy map link</span></button>
+              </div>
+              <p class="mut" data-ar><b>العنوان:</b> <span id="valAddrAr"></span></p>
+              <p class="mut" data-en><b>Address:</b> <span id="valAddrEn"></span></p>
+            </div>
+</div>
+    </section>
+  
+    <section class="section" id="products">
+      <div class="sHead">
+        <h2 class="sTitle">🧴 <span data-ar>منتجاتنا</span><span data-en>Our Products</span></h2>
+        <p class="sHint" data-ar>تشكيلة متكاملة — أصلي ومعتمد، مع إرشاد صيدلي مرخص.</p>
+        <p class="sHint" data-en>Complete range — authentic, approved, and guided by licensed pharmacists.</p>
+      </div>
+
+      <div class="card">
+        <div class="uWrap">
+          <div class="uCard" style="grid-column:1/-1">
+            <div class="uTop">
+              <span class="tag" data-ar>مختصر</span><span class="tag" data-en>Summary</span>
+              <span class="val" data-ar>تشكيلة صيدليات نور</span><span class="val" data-en>Nour product range</span>
+            </div>
+            <p class="mut" data-ar>اختَر القسم المناسب، وهتلاقي توصية صيدلانية بدون بيع إجباري.</p>
+            <p class="mut" data-en>Select a category and get pharmacist-guided recommendations with zero pressure selling.</p>
+
+          <div class="miniRow" style="margin:10px 0 0 0;flex-wrap:wrap">
+            <button class="miniBtn" id="prodAskCopy" type="button">⧉ <span data-ar>نسخ رقم الاستشارات</span><span data-en>Copy consult number</span></button>
+            <a class="miniBtn primary" id="prodAskCall" rel="nofollow">☎ <span data-ar>اتصال للاستشارات</span><span data-en>Call for consult</span></a>
+          </div>
+
+          </div>
+
+          <div class="uGrid">
+            <div class="uCard">
+              <details>
+                <summary style="cursor:pointer;font-weight:1400;list-style:none;">
+                  💊 <span data-ar>الأدوية المعتمدة</span><span data-en>Approved medicines</span>
+                </summary>
+                <p class="mut" data-ar>صرف مسؤول + بدائل/مثائل عند اللزوم + مراجعة أساسية قبل التسليم.</p>
+                <p class="mut" data-en>Responsible dispensing + appropriate substitution when needed + basic checks before handover.</p>
+              </details>
+            </div>
+
+            <div class="uCard">
+              <details>
+                <summary style="cursor:pointer;font-weight:1400;list-style:none;">
+                  🧪 <span data-ar>تركيبات دوائية</span><span data-en>Compounded preparations</span>
+                </summary>
+                <p class="mut" data-ar>تحضير بإشراف صيدلي ووفق ضوابط التعبئة والتخزين.</p>
+<p class="mut" data-ar><b>مثال:</b> اسبراي لدعم إنبات الشعر (حسب الحالة).</p>
+                <p class="mut" data-en>Pharmacist-supervised compounding with controlled packaging and storage.</p>
+<p class="mut" data-en><b>Example:</b> hair growth support spray (case-dependent).</p>
+              </details>
+            </div>
+
+            <div class="uCard">
+              <details>
+                <summary style="cursor:pointer;font-weight:1400;list-style:none;">
+                  🧴 <span data-ar>العناية الطبية</span><span data-en>Medical care</span>
+                </summary>
+                <p class="mut" data-ar>Skin/Hair solutions بمنتجات أصلية + إرشاد استخدام واضح.</p>
+                <p class="mut" data-en>Skin & hair solutions with authentic products and clear usage guidance.</p>
+              </details>
+            </div>
+
+            <div class="uCard">
+              <details>
+                <summary style="cursor:pointer;font-weight:1400;list-style:none;">
+                  🏠 <span data-ar>الصحة العامة والمنزل</span><span data-en>Home & public health</span>
+                </summary>
+                <p class="mut" data-ar>مستلزمات صحة عامة وخيارات موثوقة للاستخدام اليومي.</p>
+                <p class="mut" data-en>Public-health essentials and reliable everyday home-health choices.</p>
+              </details>
+            </div>
+
+            <div class="uCard" style="grid-column:1/-1">
+              <details open>
+                <summary style="cursor:pointer;font-weight:1400;list-style:none;">
+                  💄 <span data-ar>العناية اليومية + Make‑up</span><span data-en>Daily care + Make‑up</span>
+                </summary>
+                <p class="mut" data-ar>منتجات للجسم والشعر والبشرة + Make‑up — توصية تساعدك بدون “زق”.</p>
+                <p class="mut" data-en>Body/hair/skin daily-care plus make-up — helpful recommendations with zero pressure.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="partners">
+      <div class="sHead">
+        <h2 class="sTitle">🤝 <span data-ar>شركاء نجاحنا</span><span data-en>Our Partners</span></h2>
+        <p class="sHint" data-ar>سلسلة إمداد موثوقة — موردين معتمدين، وتوريد منظم لتقليل النواقص.</p>
+        <p class="sHint" data-en>Trusted supply chain — approved suppliers and organized sourcing to reduce shortages.</p>
+      </div>
+
+      <div class="card">
+      <div class="microNote" data-ar>بنختار الشركاء على أساس: اعتماد رسمي، مسار توريد واضح، والتزام بالتخزين والتسعير.</div>
+      <div class="microNote" data-en>We select partners based on official approval, clear sourcing, and proper storage/pricing compliance.</div>
+      <div class="card">
+        <div class="uWrap">
+          <div class="uGrid">
+            <div class="uCard" style="grid-column:1/-1">
+              <div class="uTop">
+                <span class="tag" data-ar>سلسلة إمداد</span><span class="tag" data-en>Supply chain</span>
+                <span class="val" data-ar>شراكات موثوقة</span><span class="val" data-en>Trusted partnerships</span>
+              </div>
+              <p class="mut" data-ar>هدفنا: توفير مستمر + أصالة + التزام بالسعر الرسمي. بدون سوق سوداء.</p>
+              <p class="mut" data-en>Goal: availability + authenticity + official pricing. No black-market practices.</p>
+            </div>
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>توريد</span><span class="tag" data-en>Supply</span>
+                <span class="val" data-ar>موزعون</span><span class="val" data-en>Distributors</span>
+              </div>
+              <p class="mut" data-ar>توريد رسمي بضوابط تخزين ونقل.</p>
+              <p class="mut" data-en>Official sourcing with storage and transport controls.</p>
+            </div>
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>شركات</span><span class="tag" data-en>Brands</span>
+                <span class="val" data-ar>مصنّعون</span><span class="val" data-en>Manufacturers</span>
+              </div>
+              <p class="mut" data-ar>منتجات أصلية ومسار تتبع واضح.</p>
+              <p class="mut" data-en>Authentic products with clear traceability.</p>
+            </div>
+
+            <div class="uCard">
+              <div class="uTop">
+                <span class="tag" data-ar>خدمة</span><span class="tag" data-en>Service</span>
+                <span class="val" data-ar>مقدمو خدمات</span><span class="val" data-en>Service providers</span>
+              </div>
+              <p class="mut" data-ar>دعم تشغيلي يعزز سرعة الخدمة وجودتها.</p>
+              <p class="mut" data-en>Operational support that improves speed and quality.</p>
+            </div>
+
+            <div class="uCard" style="grid-column:1/-1">
+              <div class="miniRow">
+                <a class="miniBtn" href="#buy">🛒 <span data-ar>اذهب للشراء والتواصل</span><span data-en>Go to order & contact</span></a>
+                <a class="miniBtn primary" href="#reviews">⭐ <span data-ar>اذهب للتقييمات</span><span data-en>Go to reviews</span></a>
               </div>
             </div>
-            <div>↗</div>
-          </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="reviews">
+      <div class="sHead">
+        <h2 class="sTitle">⭐ <span data-ar>تقييمات العملاء</span><span data-en>Our Reviews</span></h2>
+        <p class="sHint" data-ar>التقييم الحالي: <b>5/5</b></p>
+        <p class="sHint" data-en>Current rating: <b>5/5</b></p>
+        <p class="sHint" data-ar>شوف تقييمات Facebook الرسمية أو شارك تجربتك — ده معيار ثقة أساسي.</p>
+        <p class="sHint" data-en>View official Facebook reviews or share your experience — trust is measurable.</p>
+      </div>
+
+      <div class="card">
+        <div class="uWrap">
+          <div class="uGrid">
+            <div class="uCard" style="grid-column:1/-1">
+              <div class="uTop">
+                <span class="tag" data-ar>Facebook</span><span class="tag" data-en>Facebook</span>
+                <span class="val" data-ar>Reviews</span><span class="val" data-en>Reviews</span>
+              </div>
+              <p class="mut" data-ar>اضغط لفتح صفحة التقييمات الرسمية، أو انسخ الرابط وأرسله لأي عميل.</p>
+              <p class="mut" data-en>Open the official reviews page, or copy the link to share with customers.</p>
+              <div class="miniRow" style="margin-top:10px">
+                <a class="miniBtn primary" id="reviewsOpen3" target="_blank" rel="noopener">⭐ <span data-ar>فتح التقييمات</span><span data-en>Open reviews</span></a>
+                <a class="miniBtn" id="reviewsLeave3" target="_blank" rel="noopener">✍️ <span data-ar>اكتب تقييم</span><span data-en>Leave a review</span></a>
+                <button class="miniBtn" id="reviewsCopy3" type="button">⧉ <span data-ar>نسخ الرابط</span><span data-en>Copy link</span></button>
+              </div>
+              <div class="kpiRow" style="margin-top:12px">
+                <div class="kpi">
+                  <b data-ar>الموثوقية</b><b data-en>Reliability</b>
+                  <p data-ar>هل الدواء أصلي؟ هل الخدمة واضحة؟</p>
+                  <p data-en>Authenticity and clear service.</p>
+                </div>
+                <div class="kpi">
+                  <b data-ar>السرعة</b><b data-en>Speed</b>
+                  <p data-ar>زمن الاستجابة والتأكيد.</p>
+                  <p data-en>Response and confirmation time.</p>
+                </div>
+                <div class="kpi">
+                  <b data-ar>الخبرة</b><b data-en>Expertise</b>
+                  <p data-ar>جودة الإرشاد الصيدلي.</p>
+                  <p data-en>Quality of pharmacist guidance.</p>
+                </div>
+              </div>
+
+              <p class="mut" data-ar style="margin-top:10px"><b>اللينك:</b> <span id="reviewsUrlTextAr"></span></p>
+              <p class="mut" data-en style="margin-top:10px"><b>Link:</b> <span id="reviewsUrlTextEn"></span></p>
+
+              <div class="microNote" data-ar>Tip: اطبع QR للتقييمات وحطه على الكاونتر لزيادة الثقة.</div>
+              <div class="microNote" data-en>Tip: Print a QR code for reviews and place it at the counter to boost trust.</div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Identity modal -->
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mHead">
+      <h3 class="mTitle" id="mTitle">🧭 <span data-ar>الهوية</span><span data-en>Identity</span></h3>
+      <button class="btn" id="closeModal" type="button"><span class="ico">✕</span><span data-ar>إغلاق</span><span data-en>Close</span></button>
+    </div>
+    <div class="mBody">
+      <div class="idGrid">
+        <div class="idBlock">
+          <div class="idHead"><span data-ar>الرؤية</span><span data-en>Vision</span></div>
+          <div class="idBody">
+            <p data-ar>أن تكون صيدليات نور نقطة الرعاية الدوائية الأقرب والأكثر موثوقية للمريض — بسرعة خدمة ودقة صرف وتواصل واضح.</p>
+            <p data-en>To be the closest and most trusted pharmaceutical-care point—fast service, accurate dispensing, and clear communication.</p>
+          </div>
+        </div>
+
+        <div class="idBlock">
+          <div class="idHead gold"><span data-ar>الرسالة</span><span data-en>Mission</span></div>
+          <div class="idBody">
+            <p data-ar>تقديم خدمة دوائية احترافية 24/7 مع دليفري سريع، ومتابعة علاجية بعد صرف الروشتات لضمان الاستخدام الصحيح وتقليل الأخطاء.</p>
+            <p data-en>Provide professional 24/7 pharmacy service with fast delivery and after-dispensing follow-up to ensure correct use and reduce errors.</p>
+          </div>
+        </div>
+
+        <div class="idBlock" style="grid-column:1/-1">
+          <div class="idHead"><span data-ar>القيم الأساسية</span><span data-en>Core values</span></div>
+          <div class="idBody">
+            <ul class="idList" data-ar>
+              <li><b>تسعير شفاف:</b> السعر القديم بالسعر القديم، والسعر الجديد بالسعر الجديد.</li>
+              <li><b>بدائل/مثائل بمسؤولية:</b> اختيار مناسب علاجيًا حسب حالة المريض.</li>
+              <li><b>سلامة المريض:</b> مراجعة أساسية قبل التسليم.</li>
+              <li><b>متابعة بعد الصرف:</b> دعم دوائي لتثبيت الاستخدام الصحيح.</li>
+            </ul>
+            <ul class="idList" data-en>
+              <li><b>Transparent pricing:</b> old price stays old; new price stays new.</li>
+              <li><b>Responsible substitution:</b> clinically appropriate alternatives.</li>
+              <li><b>Patient safety:</b> basic checks before handover.</li>
+              <li><b>After-dispensing follow-up:</b> support to reinforce correct use.</li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <!-- Right: Info panels -->
-      <aside class="card">
-        <div class="side">
-          <div class="panel">
-            <h2><span data-ar>معلومات سريعة</span><span data-en>Quick info</span><span>✨</span></h2>
-            <div class="kv">
-              <div class="row">
-                <div>
-                  <b data-ar>ساعات العمل</b><b data-en>Working hours</b>
-                  <div style="height:6px"></div>
-                  <span id="hoursText"></span>
-                </div><div>🕒</div>
-              </div>
-              <div class="row">
-                <div>
-                  <b data-ar>أرقام التواصل</b><b data-en>Contact</b>
-                  <div style="height:6px"></div>
-                  <span id="phonesText"></span>
-                </div><div>☎</div>
-              </div>
-              <div class="row">
-                <div>
-                  <b data-ar>خدماتنا</b><b data-en>Services</b>
-                  <div style="height:6px"></div>
-                  <span data-ar>طلبات واتساب • دليفري سريع • استشارات • مستحضرات تجميل</span>
-                  <span data-en>WhatsApp orders • Fast delivery • Consultations • Cosmetics</span>
-                </div><div>✅</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h2><span data-ar>تابعنا</span><span data-en>Follow us</span><span>🔗</span></h2>
-            <div class="social">
-              <a class="pill" id="fb" target="_blank" rel="noopener">📘 <span>Facebook</span></a>
-              <a class="pill" id="ig" target="_blank" rel="noopener">📸 <span>Instagram</span></a>
-              <a class="pill" id="tt" target="_blank" rel="noopener">🎵 <span>TikTok</span></a>
-              <a class="pill" id="web" target="_blank" rel="noopener">🌐 <span data-ar>الموقع</span><span data-en>Website</span></a>
-            </div>
-
-            <div class="footer">
-              <span data-ar>احفظ الصفحة دي في المفضلة للتواصل بسرعة.</span>
-              <span data-en>Save this page to your favorites for quick access.</span>
-              <br/>
-              <span>© <span id="y"></span> — Nour Pharmacies</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </section>
+      <div style="height:12px"></div>
+      <div class="miniRow">
+        <a class="miniBtn primary" id="modalWA" target="_blank" rel="noopener">💬 <span data-ar>واتساب صيدليات نور</span><span data-en>Order WhatsApp</span></a>
+        <a class="miniBtn" id="modalReviews" target="_blank" rel="noopener">⭐ <span data-ar>التقييمات</span><span data-en>Reviews</span></a>
+      </div>
+    </div>
   </div>
 
-  <!-- Floating WhatsApp -->
-  <a class="floatWA" id="floatWA" target="_blank" rel="noopener">
-    <span class="bubble">💬</span>
-    <span data-ar>واتساب صيدليات نور</span>
-    <span data-en>Nour WhatsApp</span>
-  </a>
+
+  <!-- Story Modal (V15) -->
+  <div class="overlay" id="overlayStory" aria-hidden="true"></div>
+  <div class="modal" id="modalStory" role="dialog" aria-modal="true">
+    <div class="mHead">
+      <h3 class="mTitle">📖 <span data-ar>Our story</span><span data-en>Our story</span></h3>
+      <button class="btn" id="closeStory" type="button"><span class="ico">✕</span><span data-ar>إغلاق</span><span data-en>Close</span></button>
+    </div>
+    <div class="mBody">
+      <div class="idGrid">
+        <div class="idBlock" style="grid-column:1/-1">
+          <div class="idHead gold"><span data-ar>ليه أسسنا صيدليات نور</span><span data-en>Why we started</span></div>
+          <div class="idBody">
+            <p data-ar>
+              أسسنا صيدليات نور لإعادة تعريف تجربة الصيدلية: صيادلة أولاً… وتجارة دواء منضبطة أخلاقيًا ثانيًا — بلا استغلال ولا سوق سوداء.
+              هدفنا خدمة المريض بعلمنا، وتوفير أي دواء داخل جمهورية مصر العربية عند طلبه بالسعر الرسمي بدون زيادة أو نقصان.
+            </p>
+            <p data-en>
+              We founded Nour Pharmacies to redefine the pharmacy experience: pharmacists first, ethical medicine commerce second.
+              We serve patients with pharmaceutical knowledge and source medicines across Egypt at official prices without inflation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Competitive Advantage Modal (V15) -->
+  <div class="overlay" id="overlayWhy" aria-hidden="true"></div>
+  <div class="modal" id="modalWhy" role="dialog" aria-modal="true">
+    <div class="mHead">
+      <h3 class="mTitle">★ <span data-ar>Our competitive advantage</span><span data-en>Our competitive advantage</span></h3>
+      <button class="btn" id="closeWhy" type="button"><span class="ico">✕</span><span data-ar>إغلاق</span><span data-en>Close</span></button>
+    </div>
+    <div class="mBody">
+      <div class="idGrid">
+        <div class="idBlock">
+          <div class="idHead"><span data-ar>أخلاقيات التسعير</span><span data-en>Pricing ethics</span></div>
+          <div class="idBody">
+            <p data-ar>لا سوق سوداء. لا رفع سعر على النواقص. السعر الرسمي كما هو.</p>
+            <p data-en>No black market. No shortage price-gouging. Official pricing as-is.</p>
+          </div>
+        </div>
+        <div class="idBlock">
+          <div class="idHead gold"><span data-ar>صيادلة فقط</span><span data-en>Pharmacists only</span></div>
+          <div class="idBody">
+            <p data-ar>لا نتعامل إلا من خلال صيادلة مرخصين بمزاولة المهنة كشرط إلزامي.</p>
+            <p data-en>We serve customers through licensed pharmacists only—mandatory standard.</p>
+          </div>
+        </div>
+        <div class="idBlock" style="grid-column:1/-1">
+          <div class="idHead"><span data-ar>خدمة ذكية</span><span data-en>Smart service</span></div>
+          <div class="idBody">
+            <p data-ar>قناة شراء منفصلة عن قناة الاستشارات لتقليل الأخطاء وتسريع الاستجابة + متابعة بعد الصرف.</p>
+            <p data-en>Separate order vs consult channels to reduce errors and speed responses + after-dispensing follow-up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Modal (V15) -->
+  <div class="overlay" id="overlayAbout" aria-hidden="true"></div>
+  <div class="modal" id="modalAbout" role="dialog" aria-modal="true">
+    <div class="mHead">
+      <h3 class="mTitle">👤 <span data-ar>About us</span><span data-en>About us</span></h3>
+      <button class="btn" id="closeAbout" type="button"><span class="ico">✕</span><span data-ar>إغلاق</span><span data-en>Close</span></button>
+    </div>
+    <div class="mBody">
+      <div class="idGrid">
+        <div class="idBlock" style="grid-column:1/-1">
+          <div class="idHead gold"><span data-ar>من نحن</span><span data-en>Who we are</span></div>
+          <div class="idBody">
+            <p data-ar>
+              صيدليات نور علامة رعاية صحية مجتمعية تعمل بمعايير صرف مسؤولة وتواصل واضح. نحن “بتوع الدواء” مش “بياعين دواء”:
+              نساعدك ونحميك بعلمنا، ونوفر احتياجك الدوائي بالسعر الرسمي بدون استغلال.
+            </p>
+            <p data-en>
+              Nour Pharmacies is a community healthcare brand with responsible dispensing standards and clear communication.
+              We help and protect customers with pharmaceutical knowledge and provide medicines at official prices without exploitation.
+            </p>
+            <p data-ar style="margin-top:10px"><b>المؤسس:</b> الصيدلي نورالدين فتحي ضيف</p>
+            <p data-en style="margin-top:10px"><b>Founder:</b> Pharmacist NourEddin Fathy Deif</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  
+
+
+<section class="section" id="trust">
+  <div class="sHead">
+    <h2 class="sTitle">🏥 <span data-ar>لماذا يثق المرضى بنا؟</span><span data-en>Why Patients Trust Us</span></h2>
+  </div>
+
+  <div class="card">
+    <div class="uWrap">
+      <div class="uGrid">
+
+        <div class="uCard">
+          <div class="uTop">
+            <span class="tag">01</span>
+            <span class="val" data-ar>صيادلة أولاً</span>
+            <span class="val" data-en>Pharmacists First</span>
+          </div>
+          <p class="mut" data-ar>نحن مهنيون صحيون قبل أن نكون تجار دواء.</p>
+          <p class="mut" data-en>Healthcare professionals before medicine merchants.</p>
+        </div>
+
+        <div class="uCard">
+          <div class="uTop">
+            <span class="tag">02</span>
+            <span class="val" data-ar>معرفة دوائية حقيقية</span>
+            <span class="val" data-en>True Pharmaceutical Knowledge</span>
+          </div>
+          <p class="mut" data-ar>نوضح الفروقات بين المثائل والبدائل وفق الحالة.</p>
+          <p class="mut" data-en>We clarify generics and therapeutic alternatives appropriately.</p>
+        </div>
+
+        <div class="uCard">
+          <div class="uTop">
+            <span class="tag">03</span>
+            <span class="val" data-ar>نظام واضح</span>
+            <span class="val" data-en>Structured System</span>
+          </div>
+          <p class="mut" data-ar>فصل قنوات الطلب عن الاستشارة لتقليل الأخطاء.</p>
+          <p class="mut" data-en>Separate ordering and consultation channels to reduce errors.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Desktop float -->
+  <div class="floatBar" aria-label="Floating actions">
+    <a class="fab" id="fabWA" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+    <a class="fab secondary" href="#home" title="Top">↑</a>
+  </div>
+
+  <!-- Mobile bottom bar -->
+  <div class="bottomBar" aria-label="Quick actions bar">
+    <a class="bbBtn primary" id="bbWA" target="_blank" rel="noopener">💬 <span data-ar>اطلب واتساب</span><span data-en>WhatsApp order</span></a>
+    <a class="bbBtn" id="bbCall" target="_blank" rel="noopener">☎ <span data-ar>اتصال</span><span data-en>Call</span></a>
+    <a class="bbBtn" id="bbMap" target="_blank" rel="noopener">📍 <span data-ar>خريطة</span><span data-en>Map</span></a>
+  </div>
 
   <script>
     const $ = (id)=>document.getElementById(id);
-    const setText = (el, text)=>{ if(el) el.textContent = text; };
 
-    function isEnglish(){ return document.body.classList.contains("en"); }
+    // Safe selector
+    const safe = (id) => document.getElementById(id);
 
-    function showToast(message){
+    const setPressed = (id, pressed)=>{ const el=safe(id); if(!el) return; el.setAttribute("aria-pressed", pressed ? "true" : "false"); };
+
+    const isEn = ()=>document.body.classList.contains("en");
+
+    function toast(msg){
       const t = $("toast");
-      t.textContent = message;
+      t.textContent = msg;
       t.classList.add("show");
-      clearTimeout(showToast._tm);
-      showToast._tm = setTimeout(()=>t.classList.remove("show"), 1500);
+      clearTimeout(toast._tm);
+      toast._tm = setTimeout(()=>t.classList.remove("show"), 1500);
     }
 
     async function copyText(text){
@@ -636,152 +3368,537 @@
           return true;
         }
       }catch(e){}
-      // Fallback
       try{
         const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-9999px";
+        ta.value = text; ta.setAttribute("readonly","");
+        ta.style.position="fixed"; ta.style.top="-9999px";
         document.body.appendChild(ta);
         ta.select();
         const ok = document.execCommand("copy");
         document.body.removeChild(ta);
         return ok;
-      }catch(e){
-        return false;
-      }
-    }
-
-    function applyTheme(theme){
-      const isLight = theme === "light";
-      document.body.classList.toggle("light", isLight);
-      $("modeIcon").textContent = isLight ? "☀️" : "🌙";
-      localStorage.setItem("np_theme", theme);
-    }
-
-    function applyLang(lang){
-      const isEn = lang === "en";
-      document.body.classList.toggle("en", isEn);
-      document.documentElement.lang = isEn ? "en" : "ar";
-      document.documentElement.dir  = isEn ? "ltr" : "rtl";
-
-      $("btnAr").classList.toggle("active", !isEn);
-      $("btnEn").classList.toggle("active", isEn);
-
-      $("btnAr").setAttribute("aria-pressed", String(!isEn));
-      $("btnEn").setAttribute("aria-pressed", String(isEn));
-
-      localStorage.setItem("np_lang", lang);
+      }catch(e){ return false; }
     }
 
     function normalizeDomain(url){
-      try{
-        const u = new URL(url);
-        return u.host;
-      }catch(e){
-        return url.replace(/^https?:\/\//, "").replace(/\/.*/, "");
+      try{ return new URL(url).host; }catch(e){ return (url||"").replace(/^https?:\/\//,"").replace(/\/.*/,""); }
+    }
+
+    function waLink(intl, text){
+      const base = `https://wa.me/${intl}`;
+      const msg = encodeURIComponent(text || "");
+      return msg ? `${base}?text=${msg}` : base;
+    }
+
+    function setActiveNav(id){
+      ["navHome","navBuy"].forEach(x=>$(x)?.classList.remove("active"));
+      $(id)?.classList.add("active");
+    }
+
+    function applyTheme(mode, silent=false){
+      const light = mode === "light";
+      document.body.classList.toggle("light", light);
+      if(safe("themeIco")) safe("themeIco").textContent = light ? "☀️" : "🌙";
+      localStorage.setItem("np_theme", mode);
+      if(!silent) toast(light ? (isEn() ? "Light mode" : "الوضع الفاتح") : (isEn() ? "Dark mode" : "الوضع الداكن"));
+    }
+
+    function applyLang(lang, silent=false){
+      const en = lang === "en";
+      document.body.classList.toggle("en", en);
+      document.documentElement.lang = en ? "en" : "ar";
+      document.documentElement.dir  = en ? "ltr" : "rtl";
+
+      $("btnAr").classList.toggle("active", !en);
+      $("btnEn").classList.toggle("active", en);
+
+      localStorage.setItem("np_lang", lang);
+
+      if(safe("hSub")) safe("hSub").textContent = en ? `${CONFIG.slogan_en} • 24/7` : `${CONFIG.slogan_ar} • 24/7`;
+      if(safe("subPhones")) safe("subPhones").textContent = `${CONFIG.phone_mobile} / ${CONFIG.phone_landline}`;
+      if(safe("subSite")) safe("subSite").textContent = normalizeDomain(CONFIG.website_url);
+
+      if(!silent) toast(en ? "English" : "العربية");
+    }
+
+
+    function applyLayout(mode, silent=false){
+      // mode: auto | mobile | desktop
+      document.body.classList.remove("force-mobile","force-desktop");
+      $("btnLayoutAuto")?.classList.remove("active");
+      $("btnLayoutMobile")?.classList.remove("active");
+      $("btnLayoutDesktop")?.classList.remove("active");
+      setPressed("btnLayoutAuto", false); setPressed("btnLayoutMobile", false); setPressed("btnLayoutDesktop", false);
+
+      if(mode === "mobile"){
+        document.body.classList.add("force-mobile");
+        $("btnLayoutMobile")?.classList.add("active");
+        setPressed("btnLayoutMobile", true);
+      }else if(mode === "desktop"){
+        document.body.classList.add("force-desktop");
+        $("btnLayoutDesktop")?.classList.add("active");
+        setPressed("btnLayoutDesktop", true);
+      }else{
+        $("btnLayoutAuto")?.classList.add("active");
+        setPressed("btnLayoutAuto", true);
+        mode = "auto";
+      }
+      localStorage.setItem("np_layout", mode);
+      if(!silent){
+        const msg = isEn()
+          ? (mode==="auto" ? "Layout: Auto" : mode==="mobile" ? "Layout: Mobile" : "Layout: Desktop")
+          : (mode==="auto" ? "العرض: تلقائي" : mode==="mobile" ? "العرض: موبايل" : "العرض: ديسكتوب");
+        toast(msg);
       }
     }
 
+    function openModal(){
+      $("overlay").classList.add("show");
+      $("modal").classList.add("show");
+      $("overlay").setAttribute("aria-hidden","false");
+    }
+    function closeModal(){
+      $("overlay").classList.remove("show");
+      $("modal").classList.remove("show");
+      $("overlay").setAttribute("aria-hidden","true");
+    }
+
+    function setWaHrefs(){
+      const href = waLink(CONFIG.whatsapp_sales_intl, isEn() ? CONFIG.wa_sales_message_en : CONFIG.wa_sales_message_ar);
+      ["ctaWAOld","buyWA","fabWA","modalWA","bbWA"].forEach(id=>$(id)?.setAttribute("href", href));
+      const consultHref = waLink(CONFIG.whatsapp_consult_intl, isEn() ? CONFIG.wa_consult_message_en : CONFIG.wa_consult_message_ar);
+      $("openWAConsult")?.setAttribute("href", consultHref);
+    }
+
     function init(){
-      // Logo
-      $("brandLogo").src = CONFIG.logo_src;
-
-      // Title & tagline
-      setText($("brandTitle"), `${CONFIG.brand_ar} | ${CONFIG.brand_en}`);
-      setText($("tagline"), `${CONFIG.tagline_ar} — ${CONFIG.tagline_en}`);
-
-      // WhatsApp links
-      const waBase = `https://wa.me/${CONFIG.whatsapp}`;
-      const waMsgAr = encodeURIComponent(CONFIG.wa_text_ar || "عايز أعمل أوردر من صيدليات نور");
-      $("ctaWhatsApp").href = `${waBase}?text=${waMsgAr}`;
-      $("floatWA").href = `${waBase}?text=${waMsgAr}`;
-
-      // Call
-      $("ctaCall").href = `tel:${CONFIG.phone_main}`;
-      setText($("callSub"), `${CONFIG.phone_main} / ${CONFIG.phone_alt}`);
-
-      // Website / Maps
-      $("ctaSite").href = CONFIG.website_url;
-      $("ctaMap").href = CONFIG.map_url;
-      setText($("siteSub"), normalizeDomain(CONFIG.website_url));
-
-      // Quick info
-      setText($("hoursText"), `${CONFIG.hours_ar} — ${CONFIG.hours_en}`);
-      setText($("phonesText"), `${CONFIG.phone_main} • ${CONFIG.phone_alt}`);
-
-      // Social from handle
-      const h = CONFIG.social_handle;
-      $("fb").href  = `https://www.facebook.com/${h}`;
-      $("ig").href  = `https://www.instagram.com/${h}/`;
-      $("tt").href  = `https://www.tiktok.com/@${h}`;
-      $("web").href = CONFIG.website_url;
-
-      // Year
-      setText($("y"), new Date().getFullYear());
-
-      // Toggles: theme
-      $("btnDarkLight").addEventListener("click", ()=>{
-        const next = document.body.classList.contains("light") ? "dark" : "light";
-        applyTheme(next);
-        showToast(next === "light" ? (isEnglish() ? "Light mode" : "الوضع الفاتح") : (isEnglish() ? "Dark mode" : "الوضع الداكن"));
+      // Logo with fallback
+      const hLogo = $("hLogo");
+      const heroLogo = $("heroLogo");
+      hLogo.src = CONFIG.logo_src;
+      heroLogo.src = CONFIG.logo_src;
+      const fallback = $("fallbackMark");
+      hLogo.addEventListener("error", ()=>{
+        hLogo.style.display="none";
+        fallback.style.display="grid";
       });
 
-      // Toggles: language
-      $("btnAr").addEventListener("click", ()=> applyLang("ar"));
-      $("btnEn").addEventListener("click", ()=> applyLang("en"));
+      // Titles
+      if(safe("hEn")) safe("hEn").innerHTML = `${CONFIG.brand_en}<span class="tm">™</span>`;
+      if(safe("hAr")) safe("hAr").textContent = CONFIG.brand_ar;
+      $("hSub").textContent   = `${CONFIG.slogan_ar} • 24/7`;
+      if(safe("heroEn")) safe("heroEn").innerHTML = `${CONFIG.brand_en}<span class="tm">™</span>`;
+      if(safe("heroAr")) safe("heroAr").textContent = CONFIG.brand_ar;
+      $("heroLead").textContent  = `${CONFIG.tagline_ar} — ${CONFIG.tagline_en}`;
 
-      // Copy: link
-      $("btnCopyLink").addEventListener("click", async ()=>{
-        const link = window.location.href;
-        const ok = await copyText(link);
-        showToast(ok ? (isEnglish() ? "Link copied" : "تم نسخ الرابط") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
+      // Address
+      if(safe("addrAr")) safe("addrAr").textContent = CONFIG.address_ar;
+      if(safe("addrEn")) safe("addrEn").textContent = CONFIG.address_en;
+      if(safe("valAddrAr")) safe("valAddrAr").textContent = CONFIG.address_ar;
+      if(safe("valAddrEn")) safe("valAddrEn").textContent = CONFIG.address_en;
+
+      // Phones + site
+      if(safe("subPhones")) safe("subPhones").textContent = `${CONFIG.phone_mobile} / ${CONFIG.phone_landline}`;
+      if(safe("subSite")) safe("subSite").textContent = normalizeDomain(CONFIG.website_url);
+      if(safe("valWASales")) safe("valWASales").textContent = CONFIG.phone_mobile;
+      if(safe("valMobile")) safe("valMobile").textContent = CONFIG.phone_mobile;
+      if(safe("valLandline")) safe("valLandline").textContent = CONFIG.phone_landline;
+      if(safe("valSite")) safe("valSite").textContent = normalizeDomain(CONFIG.website_url);
+
+      // Fixed links
+      if(safe("ctaCall")) safe("ctaCall").href = `tel:${CONFIG.phone_mobile}`;
+      if(safe("callMobile")) safe("callMobile").href = `tel:${CONFIG.phone_mobile}`;
+      if(safe("callLandline")) safe("callLandline").href = `tel:${CONFIG.phone_landline}`;
+      if(safe("bbCall")) safe("bbCall").href = `tel:${CONFIG.phone_mobile}`;
+
+      if(safe("ctaSite")) safe("ctaSite").href = CONFIG.website_url;
+      if(safe("openSite")) safe("openSite").href = CONFIG.website_url;
+
+      if(safe("miniMap")) safe("miniMap").href = CONFIG.map_url;
+      if(safe("openMap")) safe("openMap").href = CONFIG.map_url;
+      if(safe("navMap")) safe("navMap").href = CONFIG.map_url;
+      if(safe("bbMap")) safe("bbMap").href = CONFIG.map_url;
+
+      if(safe("ctaReviews")) safe("ctaReviews").href = CONFIG.reviews_url;
+      if(safe("openReviews")) safe("openReviews").href = CONFIG.reviews_url;
+      if(safe("navReviews")) safe("navReviews").href = CONFIG.reviews_url;
+      if(safe("modalReviews")) safe("modalReviews").href = CONFIG.reviews_url;
+
+      // Reviews section bindings (V12)
+      if(safe("reviewsOpen3")) safe("reviewsOpen3").href = CONFIG.reviews_url;
+      if(safe("reviewsLeave3")) safe("reviewsLeave3").href = CONFIG.reviews_url;
+      if(safe("reviewsUrlTextAr")) safe("reviewsUrlTextAr").textContent = CONFIG.reviews_url;
+      if(safe("reviewsUrlTextEn")) safe("reviewsUrlTextEn").textContent = CONFIG.reviews_url;
+
+      // Social links
+      if(safe("fHandle1")) safe("fHandle1").textContent = CONFIG.handle_display;
+      if(safe("fHandle2")) safe("fHandle2").textContent = CONFIG.handle_display;
+      if(safe("fFacebook")) safe("fFacebook").href = `https://www.facebook.com/${CONFIG.handle}`;
+      if(safe("fInstagram")) safe("fInstagram").href = `https://www.instagram.com/${CONFIG.handle}/`;
+      if(safe("fTiktok")) safe("fTiktok").href = `https://www.tiktok.com/@${CONFIG.handle}`;
+      if(safe("fX")) safe("fX").href = `https://x.com/${CONFIG.handle}`;
+      if(safe("fLinkedIn")) safe("fLinkedIn").href = `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(CONFIG.handle_display)}`;
+      if(safe("year")) safe("year").textContent = new Date().getFullYear();
+
+      // Initial WA hrefs
+      setWaHrefs();
+
+      // Ensure main WhatsApp CTA works exactly like v10
+      if(safe("ctaWA")){
+        safe("ctaWA").href = buildWaUrl(CONFIG.whatsapp_sales, CONFIG.whatsapp_message_ar);
+      }
+
+
+      // Toggles
+      if(safe("btnTheme")) safe("btnTheme").addEventListener("click", ()=>{
+        applyTheme(document.body.classList.contains("light") ? "dark" : "light");
       });
+      if(safe("btnAr")) safe("btnAr").addEventListener("click", ()=>{ applyLang("ar"); setWaHrefs();
 
-      // Copy: number
-      $("btnCopyNumber").addEventListener("click", async ()=>{
-        const ok = await copyText(CONFIG.phone_main);
-        showToast(ok ? (isEnglish() ? "Number copied" : "تم نسخ الرقم") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
-      });
+      // Ensure main WhatsApp CTA works exactly like v10
+      if(safe("ctaWA")){
+        safe("ctaWA").href = buildWaUrl(CONFIG.whatsapp_sales, CONFIG.whatsapp_message_ar);
+      }
+ });
+      if(safe("btnEn")) safe("btnEn").addEventListener("click", ()=>{ applyLang("en"); setWaHrefs();
 
-      // Copy: WhatsApp link
-      $("btnCopyWhatsApp").addEventListener("click", async ()=>{
-        const waLink = `https://wa.me/${CONFIG.whatsapp}`;
-        const ok = await copyText(waLink);
-        showToast(ok ? (isEnglish() ? "WhatsApp link copied" : "تم نسخ رابط واتساب") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
-      });
+      // Ensure main WhatsApp CTA works exactly like v10
+      if(safe("ctaWA")){
+        safe("ctaWA").href = buildWaUrl(CONFIG.whatsapp_sales, CONFIG.whatsapp_message_ar);
+      }
+ });
 
-      // Share (native + fallback)
-      $("btnShare").addEventListener("click", async ()=>{
-        const shareData = {
-          title: CONFIG.brand_en,
-          text: isEnglish() ? "Nour Pharmacies — 24/7 Service" : "صيدليات نور — خدمة 24 ساعة",
-          url: window.location.href
-        };
-        if (navigator.share){
+      // Layout controls (V15)
+      if(safe("btnLayoutAuto")) safe("btnLayoutAuto").addEventListener("click", ()=>applyLayout("auto"));
+      if(safe("btnLayoutMobile")) safe("btnLayoutMobile").addEventListener("click", ()=>applyLayout("mobile"));
+      if(safe("btnLayoutDesktop")) safe("btnLayoutDesktop").addEventListener("click", ()=>applyLayout("desktop"));
+
+      // Brand modals (V15)
+      const open = (m,o)=>{ $(o).classList.add("show"); $(m).classList.add("show"); };
+      const close = (m,o)=>{ $(o).classList.remove("show"); $(m).classList.remove("show"); };
+
+      if(safe("btnStory")) safe("btnStory").addEventListener("click", ()=>open("modalStory","overlayStory"));
+      if(safe("btnWhyChoose")) safe("btnWhyChoose").addEventListener("click", ()=>open("modalWhy","overlayWhy"));
+      if(safe("btnAbout")) safe("btnAbout").addEventListener("click", ()=>open("modalAbout","overlayAbout"));
+
+      if(safe("overlayStory")) safe("overlayStory").addEventListener("click", ()=>close("modalStory","overlayStory"));
+      if(safe("overlayWhy")) safe("overlayWhy").addEventListener("click", ()=>close("modalWhy","overlayWhy"));
+      if(safe("overlayAbout")) safe("overlayAbout").addEventListener("click", ()=>close("modalAbout","overlayAbout"));
+
+      if(safe("closeStory")) safe("closeStory").addEventListener("click", ()=>close("modalStory","overlayStory"));
+      if(safe("closeWhy")) safe("closeWhy").addEventListener("click", ()=>close("modalWhy","overlayWhy"));
+      if(safe("closeAbout")) safe("closeAbout").addEventListener("click", ()=>close("modalAbout","overlayAbout"));
+
+      
+      // Popup menu buttons -> modals (V47)
+      const show = (mId, oId)=>{ const m=$(mId), o=$(oId); if(!m||!o) return; m.classList.add("show"); o.classList.add("show"); };
+      const hide = (mId, oId)=>{ const m=$(mId), o=$(oId); if(!m||!o) return; m.classList.remove("show"); o.classList.remove("show"); };
+
+      if(safe("menuIdentity")) safe("menuIdentity").addEventListener("click", ()=>{ try{ openModal(); }catch(e){ show("modalIdentity","overlay"); } });
+      if(safe("menuAbout")) safe("menuAbout").addEventListener("click", ()=>show("modalAbout","overlayAbout"));
+      if(safe("menuStory")) safe("menuStory").addEventListener("click", ()=>show("modalStory","overlayStory"));
+      if(safe("menuAdv")) safe("menuAdv").addEventListener("click", ()=>show("modalWhy","overlayWhy"));
+
+      // Ensure overlays close (in case not wired)
+      if(safe("overlayAbout")) safe("overlayAbout").addEventListener("click", ()=>hide("modalAbout","overlayAbout"));
+      if(safe("overlayStory")) safe("overlayStory").addEventListener("click", ()=>hide("modalStory","overlayStory"));
+      if(safe("overlayWhy")) safe("overlayWhy").addEventListener("click", ()=>hide("modalWhy","overlayWhy"));
+
+
+      
+      // Share/Copy toggle (V49)
+
+      // Footer bindings (V56)
+      if(safe("year2")) safe("year2").textContent = new Date().getFullYear();
+      if(safe("copyPageLink2")){
+        safe("copyPageLink2").addEventListener("click",(e)=>{
+          e.preventDefault();
+          navigator.clipboard.writeText(window.location.href).then(()=>toast(isEn() ? "Link copied" : "تم نسخ الرابط"));
+        });
+      }
+
+
+      // Reading/PDF toggle (V50)
+      const setReadingBtn = ()=>{
+        const on = document.body.classList.contains("reading");
+        const b = safe("btnReading");
+        if(!b) return;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      };
+      setReadingBtn();
+
+      if(safe("btnReading")){
+        safe("btnReading").addEventListener("click", ()=>{
+          document.body.classList.toggle("reading");
+          setReadingBtn();
+          toast(isEn() ? (document.body.classList.contains("reading") ? "Reading mode" : "Normal mode")
+                      : (document.body.classList.contains("reading") ? "وضع القراءة" : "الوضع العادي"));
+        });
+      }
+
+      if(safe("btnPDF")){
+        safe("btnPDF").addEventListener("click", ()=>{
+          // Browser-native PDF save (Print dialog → Save as PDF)
+          window.print();
+        });
+      }
+
+      const pageUrl = window.location.href;
+      if(safe("btnCopyPage")){
+        safe("btnCopyPage").addEventListener("click", ()=>{
+          navigator.clipboard.writeText(pageUrl).then(()=>toast(isEn() ? "Link copied" : "تم نسخ الرابط"));
+        });
+      }
+      if(safe("btnSharePage")){
+        safe("btnSharePage").addEventListener("click", async ()=>{
           try{
-            await navigator.share(shareData);
-          }catch(e){
-            // user cancelled -> no toast
-          }
-        }else{
-          const ok = await copyText(window.location.href);
-          showToast(ok ? (isEnglish() ? "Link copied (share not supported)" : "تم نسخ الرابط (المشاركة غير مدعومة)") : (isEnglish() ? "Copy failed" : "فشل النسخ"));
+            if(navigator.share){
+              await navigator.share({title: isEn() ? "Nour Pharmacies™" : "صيدليات نور", url: pageUrl});
+            }else{
+              await navigator.clipboard.writeText(pageUrl);
+              toast(isEn() ? "Link copied" : "تم نسخ الرابط");
+            }
+          }catch(e){}
+        });
+      }
+
+
+      // Identity modal
+      if(safe("btnIdentity")) safe("btnIdentity").addEventListener("click", openModal);
+      if(safe("overlay")) safe("overlay").addEventListener("click", closeModal);
+      if(safe("closeModal")) safe("closeModal").addEventListener("click", closeModal);
+      document.addEventListener("keydown", (e)=>{
+        if(e.key === "Escape"){
+          closeModal();
+          ["modalStory","modalWhy","modalAbout"].forEach((m)=>{ const el=$(m); if(el) el.classList.remove("show"); });
+          ["overlayStory","overlayWhy","overlayAbout"].forEach((o)=>{ const el=$(o); if(el) el.classList.remove("show"); });
         }
       });
 
-      // Load preferences
+      // Quick actions
+      if(safe("btnCopyLink")) safe("btnCopyLink").addEventListener("click", async ()=>{
+        const ok = await copyText(window.location.href);
+        toast(ok ? (isEn() ? "Link copied" : "تم نسخ الرابط") : (isEn() ? "Copy failed" : "فشل النسخ"));
+      });
+      if(safe("btnCopyNum")) safe("btnCopyNum").addEventListener("click", async ()=>{
+        const ok = await copyText(CONFIG.phone_mobile);
+        toast(ok ? (isEn() ? "Number copied" : "تم نسخ الرقم") : (isEn() ? "Copy failed" : "فشل النسخ"));
+      });
+      if(safe("btnCopyWA")) safe("btnCopyWA").addEventListener("click", async ()=>{
+        const ok = await copyText(`https://wa.me/${CONFIG.whatsapp_sales_intl}`);
+        toast(ok ? (isEn() ? "WhatsApp copied" : "تم نسخ واتساب") : (isEn() ? "Copy failed" : "فشل النسخ"));
+      });
+      if(safe("btnShare")) safe("btnShare").addEventListener("click", async ()=>{
+        const data = { title: CONFIG.brand_en + "™", text: isEn() ? "Nour Pharmacies™ — 24/7 Service" : "صيدليات نور — خدمة 24 ساعة", url: window.location.href };
+        if(navigator.share){ try{ await navigator.share(data);}catch(e){} }
+        else{
+          const ok = await copyText(window.location.href);
+          toast(ok ? (isEn() ? "Link copied" : "تم نسخ الرابط") : (isEn() ? "Copy failed" : "فشل النسخ"));
+        }
+      });
+
+      // Copy helpers
+      const bind = (id, val, okAr, okEn)=>{
+        $(id)?.addEventListener("click", async ()=>{
+          const ok = await copyText(val);
+          toast(ok ? (isEn()? okEn : okAr) : (isEn()? "Copy failed" : "فشل النسخ"));
+        });
+      };
+      bind("copyAddress", CONFIG.address_ar, "تم نسخ العنوان", "Address copied");
+      bind("copyWALink", `https://wa.me/${CONFIG.whatsapp_sales_intl}`, "تم نسخ رابط واتساب", "WA link copied");
+      bind("copyMobile", CONFIG.phone_mobile, "تم نسخ الرقم", "Number copied");
+      bind("copySite", CONFIG.website_url, "تم نسخ رابط الموقع", "Website copied");
+      bind("copyMap", CONFIG.map_url, "تم نسخ رابط الخريطة", "Map link copied");
+      bind("copyWAConsult", `https://wa.me/${CONFIG.whatsapp_consult_intl}`, "تم نسخ رابط الاستشارات", "Consult WA copied");
+      bind("copyLandline", CONFIG.phone_landline, "تم نسخ رقم الأرضي", "Landline copied");
+      bind("copyReviews", CONFIG.reviews_url, "تم نسخ رابط التقييمات", "Reviews link copied");
+      bind("copyReviews2", CONFIG.reviews_url, "تم نسخ رابط التقييمات", "Reviews link copied");
+      bind("reviewsCopy3", CONFIG.reviews_url, "تم نسخ رابط التقييمات", "Reviews link copied");
+      bind("copyOrderMsg", CONFIG.wa_sales_message_ar, "تم نسخ رسالة الطلب", "Order message copied");
+
+      if(safe("copyAll")) safe("copyAll").addEventListener("click", async ()=>{
+        const pack = [
+          "Nour Pharmacies / صيدليات نور",
+          `Mobile: ${CONFIG.phone_mobile}`,
+          `Landline: ${CONFIG.phone_landline}`,
+          `WhatsApp (Orders): https://wa.me/${CONFIG.whatsapp_sales_intl}`,
+          `WhatsApp (Consult): https://wa.me/${CONFIG.whatsapp_consult_intl}`,
+          `Website: ${CONFIG.website_url}`,
+          `Maps: ${CONFIG.map_url}`,
+          `Reviews: ${CONFIG.reviews_url}`,
+          `Handle: ${CONFIG.handle_display}`,
+          `Address: ${CONFIG.address_ar}`
+        ].join("\n");
+        const ok = await copyText(pack);
+        toast(ok ? (isEn() ? "All copied" : "تم نسخ كل البيانات") : (isEn() ? "Copy failed" : "فشل النسخ"));
+      });
+
+      if(safe("copyPageLink")) safe("copyPageLink").addEventListener("click", async (e)=>{
+        e.preventDefault();
+        const ok = await copyText(window.location.href);
+        toast(ok ? (isEn() ? "Link copied" : "تم نسخ الرابط") : (isEn() ? "Copy failed" : "فشل النسخ"));
+      });
+
+      
+      // Rebind quick copy buttons (V16 hard fix)
+      const bindCopy = (id, value, arMsg, enMsg) => {
+        if(!safe(id)) return;
+        safe(id).addEventListener("click", ()=>{
+          navigator.clipboard.writeText(value).then(()=>{
+            toast(isEn() ? enMsg : arMsg);
+          });
+        });
+      };
+
+      bindCopy("btnCopyLink", CONFIG.site_url, "تم نسخ الرابط", "Link copied");
+      bindCopy("btnCopyNum", CONFIG.phone_main, "تم نسخ الرقم", "Number copied");
+      bindCopy("btnCopyWA", CONFIG.whatsapp_sales, "تم نسخ رقم واتساب", "WhatsApp number copied");
+      // Order templates (V22)
+      const tplRxAr = "طلب روشتة\n- الاسم: \n- الدواء/التركيز/العبوة: \n- بديل مقبول؟ نعم/لا\n- عنوان الدليفري (إن وجد): \n- ملاحظات (حساسية/حمل/رضاعة إن لزم):";
+      const tplRxEn = "Prescription order\n- Name: \n- Medicine/strength/pack: \n- Substitute acceptable? Yes/No\n- Delivery address (if any): \n- Notes (allergy/pregnancy/breastfeeding if relevant):";
+
+      const tplOtcAr = "طلب OTC/عناية\n- المنتج: \n- النوع/الحجم: \n- بديل مقبول؟ نعم/لا\n- عنوان الدليفري (إن وجد):";
+      const tplOtcEn = "OTC/Care order\n- Product: \n- Variant/size: \n- Substitute acceptable? Yes/No\n- Delivery address (if any):";
+
+      const tplShortAr = "طلب دواء ناقص\n- الاسم/التركيز/الشكل: \n- بدائل مقبولة: \n- أقرب وقت مطلوب: \n- وسيلة الاستلام: استلام/دليفري";
+      const tplShortEn = "Shortage request\n- Name/strength/form: \n- Acceptable alternatives: \n- Needed by: \n- Pickup or delivery:";
+
+      const copyTemplate = (id, arText, enText, arMsg, enMsg) => {
+        if(!safe(id)) return;
+        safe(id).addEventListener("click", ()=>{
+          const text = isEn() ? enText : arText;
+          navigator.clipboard.writeText(text).then(()=>toast(isEn()?enMsg:arMsg));
+        });
+      };
+
+      copyTemplate("copyTplRx", tplRxAr, tplRxEn, "تم نسخ قالب طلب الروشتة", "Prescription template copied");
+      copyTemplate("copyTplOTC", tplOtcAr, tplOtcEn, "تم نسخ قالب طلب OTC/عناية", "OTC/Care template copied");
+      copyTemplate("copyTplShortage", tplShortAr, tplShortEn, "تم نسخ قالب طلب دواء ناقص", "Shortage template copied");
+
+      // Products consult quick tools (V23)
+      if(safe("prodAskCall")) safe("prodAskCall").href = "tel:" + CONFIG.phone_consult;
+      const bindCopy2 = (id, value, arMsg, enMsg) => {
+        if(!safe(id)) return;
+        safe(id).addEventListener("click", ()=>{
+          navigator.clipboard.writeText(value).then(()=>toast(isEn()?enMsg:arMsg));
+        });
+      };
+      bindCopy2("prodAskCopy", CONFIG.phone_consult, "تم نسخ رقم الاستشارات", "Consult number copied");
+
+
+
+
+      const setNavActive = (id, on)=>{
+        const el = safe(id);
+        if(!el) return;
+        el.classList.toggle("active", !!on);
+        if(on) el.setAttribute("aria-current","true"); else el.removeAttribute("aria-current");
+      };
+
+      // Active nav on scroll
+      const map = [
+        {id:"home", nav:"navHome"},
+        {id:"buy", nav:"navBuy"},
+        {id:"products", nav:"navProducts"},
+        {id:"partners", nav:"navPartners"},
+        {id:"reviews", nav:"navReviewsSec"}
+      ];
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            const found = map.find(x=>x.id===en.target.id);
+            if(found) setActiveNav(found.nav);
+          }
+        });
+      }, {root:null, threshold:0.35});
+      map.forEach(x=>{ const el = document.getElementById(x.id); if(el) obs.observe(el); });
+
+      // Preferences
       const savedTheme = localStorage.getItem("np_theme") || "dark";
       const savedLang  = localStorage.getItem("np_lang") || "ar";
-      applyTheme(savedTheme);
-      applyLang(savedLang);
+      const savedLayout = localStorage.getItem("np_layout") || "auto";
+      applyTheme(savedTheme, true);
+      applyLang(savedLang, true);
+      applyLayout(savedLayout, true);
+      setWaHrefs();
 
-      // Mark active state for theme toggle
-      $("btnDarkLight").classList.add("active");
+      // Ensure main WhatsApp CTA works exactly like v10
+      if(safe("ctaWA")){
+        safe("ctaWA").href = buildWaUrl(CONFIG.whatsapp_sales, CONFIG.whatsapp_message_ar);
+      }
+
+
+      setActiveNav("navHome");
     }
 
     init();
   </script>
+
+
+  <button class="btn" id="toTop" type="button" style="position:fixed;right:14px;bottom:calc(var(--bbh) + 18px);z-index:60;box-shadow:0 10px 20px rgba(0,0,0,.20)">
+    <span class="ico">↑</span><span data-ar>أعلى</span><span data-en>Top</span>
+  </button>
+
+
+<footer class="npFooter" role="contentinfo">
+  <div class="fWrap">
+    <div class="fGrid">
+      <div class="fCard">
+        <div class="fTitle">
+          <span data-ar>صيدليات نور | Nour Pharmacies™</span>
+          <span data-en>Nour Pharmacies™ | صيدليات نور</span>
+        </div>
+        <p class="fText" data-ar>
+          منظومة صيدلانية مجتمعية تعمل بمعايير: <b>صيادلة مرخصون فقط</b>، <b>تسعير رسمي</b>، وخدمة <b>24/7</b>.
+          هذه الصفحة تحتوي على روابط الطلب وبيانات التواصل الرسمية.
+        </p>
+        <p class="fText" data-en>
+          A community pharmacy system with: <b>licensed pharmacists only</b>, <b>official pricing</b>, and <b>24/7</b> service.
+          This page provides official ordering links and contact details.
+        </p>
+
+        <div class="miniRow" style="margin-top:10px;flex-wrap:wrap">
+          <a class="miniBtn primary" href="#buy">🛒 <span data-ar>كيف تشتري منا</span><span data-en>How to purchase</span></a>
+          <a class="miniBtn" href="#products">🧴 <span data-ar>المنتجات</span><span data-en>Products</span></a>
+          <a class="miniBtn" href="#reviews">⭐ <span data-ar>التقييمات</span><span data-en>Reviews</span></a>
+          <a class="miniBtn" href="#follow">📣 <span data-ar>تابعنا</span><span data-en>Follow us</span></a>
+        </div>
+      </div>
+
+      <div class="fCard">
+        
+        <div class="fTitle">
+          <span data-ar>تابعنا</span>
+          <span data-en>Follow us</span>
+        </div>
+        <p class="fText"><b>@nourpharmacies4u</b></p>
+        <div class="fLinks" id="footer-follow">
+          <a target="_blank" rel="noopener" href="https://www.facebook.com/nourpharmacies4u">📘 Facebook</a>
+          <a target="_blank" rel="noopener" href="https://www.instagram.com/nourpharmacies4u/">📸 Instagram</a>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@nourpharmacies4u">🎵 TikTok</a>
+          <a target="_blank" rel="noopener" href="https://x.com/nourpharmacies4u">𝕏 X</a>
+          <a target="_blank" rel="noopener" href="https://www.linkedin.com/search/results/all/?keywords=%40nourpharmacies4u">in LinkedIn</a>
+        </div>
+<div class="statementBox">
+          <p class="fText" data-ar>
+            <b>تنبيه:</b> المحتوى هنا لا يُعد بديلًا عن الاستشارة الطبية. الاستشارات عبر صيدليات نور هي إرشاد دوائي صيدلي
+            ودعم ما بعد الصرف وفقًا للمعلومات التي يشاركها العميل.
+          </p>
+          <p class="fText" data-en>
+            <b>Notice:</b> Content here is not a substitute for medical advice. Consultations are pharmacist guidance and
+            after‑dispensing support based on customer-provided information.
+          </p>
+        </div>
+
+        <div class="legalRow">
+          <span>© <span id="year2"></span> Nour Pharmacies™</span>
+          <a href="#" id="copyPageLink2"><span data-ar>نسخ رابط الصفحة</span><span data-en>Copy page link</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footerSpacer"></div>
+</footer>
+
 </body>
 </html>
